@@ -1,10 +1,112 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://onuroztay.com/</loc></url>
-  <url><loc>https://onuroztay.com/about.html</loc></url>
-  <url><loc>https://onuroztay.com/theatre.html</loc></url>
-  <url><loc>https://onuroztay.com/projects.html</loc></url>
-  <url><loc>https://onuroztay.com/academic.html</loc></url>
-  <url><loc>https://onuroztay.com/press.html</loc></url>
-  <url><loc>https://onuroztay.com/contact.html</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<url><loc>https://onuroztay.com/</loc>
+<xhtml:link rel="alternate" hreflang="tr" href="https://onuroztay.com/"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://onuroztay.com/en/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://onuroztay.com/"/>
+</url>
+<url><loc>https://onuroztay.com/about.html</loc>
+<xhtml:link rel="alternate" hreflang="tr" href="https://onuroztay.com/about.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://onuroztay.com/en/about.html"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://onuroztay.com/about.html"/>
+</url>
+<url><loc>https://onuroztay.com/academic.html</loc>
+<xhtml:link rel="alternate" hreflang="tr" href="https://onuroztay.com/academic.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://onuroztay.com/en/academic.html"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://onuroztay.com/academic.html"/>
+</url>
+<url><loc>https://onuroztay.com/theatre.html</loc>
+<xhtml:link rel="alternate" hreflang="tr" href="https://onuroztay.com/theatre.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://onuroztay.com/en/theatre.html"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://onuroztay.com/theatre.html"/>
+</url>
+<url><loc>https://onuroztay.com/press.html</loc>
+<xhtml:link rel="alternate" hreflang="tr" href="https://onuroztay.com/press.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://onuroztay.com/en/press.html"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://onuroztay.com/press.html"/>
+</url>
+<url><loc>https://onuroztay.com/contact.html</loc>
+<xhtml:link rel="alternate" hreflang="tr" href="https://onuroztay.com/contact.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://onuroztay.com/en/contact.html"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://onuroztay.com/contact.html"/>
+</url>
+<url><loc>https://onuroztay.com/projects.html</loc>
+<xhtml:link rel="alternate" hreflang="tr" href="https://onuroztay.com/projects.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://onuroztay.com/en/projects.html"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://onuroztay.com/projects.html"/>
+</url>
+<url><loc>https://onuroztay.com/xlimbo.html</loc>
+<xhtml:link rel="alternate" hreflang="tr" href="https://onuroztay.com/xlimbo.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://onuroztay.com/en/xlimbo.html"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://onuroztay.com/xlimbo.html"/>
+</url>
+<url><loc>https://onuroztay.com/karagoz3005.html</loc>
+<xhtml:link rel="alternate" hreflang="tr" href="https://onuroztay.com/karagoz3005.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://onuroztay.com/en/karagoz3005.html"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://onuroztay.com/karagoz3005.html"/>
+</url>
+<url><loc>https://onuroztay.com/tiyatrolab.html</loc>
+<xhtml:link rel="alternate" hreflang="tr" href="https://onuroztay.com/tiyatrolab.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://onuroztay.com/en/tiyatrolab.html"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://onuroztay.com/tiyatrolab.html"/>
+</url>
+<url><loc>https://onuroztay.com/hezarfen.html</loc>
+<xhtml:link rel="alternate" hreflang="tr" href="https://onuroztay.com/hezarfen.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://onuroztay.com/en/hezarfen.html"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://onuroztay.com/hezarfen.html"/>
+</url>
+<url><loc>https://onuroztay.com/en/</loc>
+<xhtml:link rel="alternate" hreflang="tr" href="https://onuroztay.com/"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://onuroztay.com/en/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://onuroztay.com/"/>
+</url>
+<url><loc>https://onuroztay.com/en/about.html</loc>
+<xhtml:link rel="alternate" hreflang="tr" href="https://onuroztay.com/about.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://onuroztay.com/en/about.html"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://onuroztay.com/about.html"/>
+</url>
+<url><loc>https://onuroztay.com/en/academic.html</loc>
+<xhtml:link rel="alternate" hreflang="tr" href="https://onuroztay.com/academic.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://onuroztay.com/en/academic.html"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://onuroztay.com/academic.html"/>
+</url>
+<url><loc>https://onuroztay.com/en/theatre.html</loc>
+<xhtml:link rel="alternate" hreflang="tr" href="https://onuroztay.com/theatre.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://onuroztay.com/en/theatre.html"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://onuroztay.com/theatre.html"/>
+</url>
+<url><loc>https://onuroztay.com/en/press.html</loc>
+<xhtml:link rel="alternate" hreflang="tr" href="https://onuroztay.com/press.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://onuroztay.com/en/press.html"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://onuroztay.com/press.html"/>
+</url>
+<url><loc>https://onuroztay.com/en/contact.html</loc>
+<xhtml:link rel="alternate" hreflang="tr" href="https://onuroztay.com/contact.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://onuroztay.com/en/contact.html"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://onuroztay.com/contact.html"/>
+</url>
+<url><loc>https://onuroztay.com/en/projects.html</loc>
+<xhtml:link rel="alternate" hreflang="tr" href="https://onuroztay.com/projects.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://onuroztay.com/en/projects.html"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://onuroztay.com/projects.html"/>
+</url>
+<url><loc>https://onuroztay.com/en/xlimbo.html</loc>
+<xhtml:link rel="alternate" hreflang="tr" href="https://onuroztay.com/xlimbo.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://onuroztay.com/en/xlimbo.html"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://onuroztay.com/xlimbo.html"/>
+</url>
+<url><loc>https://onuroztay.com/en/karagoz3005.html</loc>
+<xhtml:link rel="alternate" hreflang="tr" href="https://onuroztay.com/karagoz3005.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://onuroztay.com/en/karagoz3005.html"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://onuroztay.com/karagoz3005.html"/>
+</url>
+<url><loc>https://onuroztay.com/en/tiyatrolab.html</loc>
+<xhtml:link rel="alternate" hreflang="tr" href="https://onuroztay.com/tiyatrolab.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://onuroztay.com/en/tiyatrolab.html"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://onuroztay.com/tiyatrolab.html"/>
+</url>
+<url><loc>https://onuroztay.com/en/hezarfen.html</loc>
+<xhtml:link rel="alternate" hreflang="tr" href="https://onuroztay.com/hezarfen.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://onuroztay.com/en/hezarfen.html"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://onuroztay.com/hezarfen.html"/>
+</url>
 </urlset>

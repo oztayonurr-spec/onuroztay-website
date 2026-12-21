@@ -1,0 +1,63 @@
+.study{position:relative;isolation:isolate;background:#080a16;color:#fffaf1;min-height:clamp(560px,73svh,850px);display:grid;align-items:center;overflow:hidden}
+.exposure{overflow:hidden;position:absolute;inset:0 0 0 25%;z-index:-1}
+.exposure img,.exposure:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 23%}
+.exposure img[hidden]{display:none}
+.exposure:after{content:'';background:linear-gradient(90deg,#080a16,rgba(8,10,22,.76) 13%,transparent 43%),linear-gradient(0deg,#080a1680,transparent 38%)}
+.exposure svg{position:absolute;z-index:1;color:#eee8ffc9;width:28%;top:28%;left:77%;translate:-50% -50%;pointer-events:none}
+.live .exposure svg{display:none}
+.live img{object-position:65% 15%}
+.inquiry{padding:4vw var(--pad);width:100%;max-width:var(--max);margin:auto}
+.inquiry span,.lens button,.contents a,.sample figcaption,.contact-study span,.contact-study figcaption{font:12px/1.4 monospace}
+.inquiry span,.contact-study span{color:#c1b5ff;letter-spacing:.07em}
+.inquiry h1{font:700 clamp(74px,8.65vw,145px)/.89 Arial;letter-spacing:-.075em;margin:3vw 0}
+.inquiry em,.contact-study em{font:italic 1.07em/.94 Georgia;letter-spacing:-.065em;color:#c5baff}
+.inquiry em{display:block}
+.inquiry p,.contact-study p{font:clamp(18px,1.5vw,24px)/1.42 Georgia;margin:20px 0 0;max-width:min(38vw,24em)}
+.inquiry p{min-height:5.7em;text-shadow:0 1px 8px #080a16}
+.lens{display:flex}
+.lens button{cursor:pointer;padding:13px 17px;min-height:46px;border:1px solid #ffffff69;color:white;background:#090b18ac}
+.lens button[aria-pressed=true]{background:#eae5ff;color:#100d25}
+.lens button:focus-visible{outline:2px solid white;outline-offset:3px}
+.contents{display:flex;justify-content:space-between;flex-wrap:wrap;max-width:var(--max);margin:auto;padding:14px var(--pad);column-gap:18px}
+.contents a{padding:14px 0;color:#4733aa}
+.contents a:hover{text-decoration:underline}
+main section[id]{scroll-margin-top:75px}
+.thesis-grid .thesis-title h2{font-size:clamp(30px,3.45vw,60px);line-height:1.06;margin:36px 0}
+.thesis-grid>div{min-width:0;min-height:0;padding:clamp(20px,3vw,48px)}
+.thesis-grid .thesis-question{background:#282439;gap:36px}
+.thesis-grid span,.thesis-grid .thesis-question em{color:#c5baff}
+.thesis-grid span{font-size:11px}
+.thesis-grid blockquote{font:clamp(23px,2.1vw,36px)/1.25 Georgia}
+.sample{margin:0 0 27px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.dotfield{display:grid;justify-items:center;gap:5px;width:150px;align-content:center;height:52px}
+.dotfield span{display:flex;gap:4px}
+.dotfield i{height:7px;width:7px;border-radius:50%;background:#b3a3ff}
+.groups article+article .dotfield i{background:#ffffff55}
+.groups:not(.testing) article+article .dotfield span:first-child i:first-child{background:white;outline:1px solid white;outline-offset:2px}
+.groups.testing article+article .dotfield i{background:white}
+.contact-study{background:#10101a;color:white;display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:5vw;padding:6vw var(--pad)}
+.contact-study figure{margin:0}
+.contact-study img{width:100%;aspect-ratio:1.3;object-fit:cover}
+.contact-study figcaption{margin-top:10px;color:#d3cde9}
+.contact-study h2{font-size:clamp(46px,5.5vw,90px);letter-spacing:-.065em;line-height:1;margin:28px 0}
+@keyframes arrive{from{transform:scale(1.06);opacity:.35}}
+@keyframes orbit-study{to{transform:rotate(150deg)}}
+@media(prefers-reduced-motion:no-preference){
+html:not(.still) .exposure img{animation:arrive 1.1s ease-out}
+html:not(.still) .exposure svg{animation:orbit-study 4.7s ease-out both}
+}
+@media(max-width:800px){
+.study{display:block;min-height:0}
+.exposure{inset:0 0 auto;height:clamp(270px,70vw,410px)}
+.exposure:after{background:linear-gradient(0deg,#080a16,transparent 60%)}
+.inquiry{padding:calc(clamp(270px,70vw,410px) - 57px) var(--pad) 12px}
+.inquiry span,.lens button,.contents a{font-size:11px}
+.inquiry h1{font-size:clamp(53px,13.8vw,87px);line-height:.96;margin:16px 0 24px}
+.inquiry em{display:inline}
+.inquiry p,.contact-study p{max-width:100%}
+.lens button{padding:10px;flex:auto}
+.contents{justify-content:start;column-gap:20px}
+.contents a{padding:11px 0}
+.contact-study{grid-template-columns:1fr;padding-block:45px;gap:30px}
+.thesis-grid>div{overflow-wrap:anywhere}
+}
