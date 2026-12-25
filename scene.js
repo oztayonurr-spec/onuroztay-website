@@ -6,6 +6,7 @@ const [title,tone,slider,modes,notes]=[
 ['PERDE VE GÖLGE','#ffc780','Işık açısı',['Perde','Gölge','Sanal uzam'],['İki tasvir aynı perdede buluşuyor. Işığı hareket ettirerek gölgelerin yönünü değiştir.','Tasvirlerle ışık kaynağı arasındaki uzaklık değiştikçe gölgeler büyüyor.','Perde katmanlara ayrılıyor. Tasvir ve gölgesi farklı düzlemlerde hareket ediyor.']],
 ['PROVA ALANI','#97e8d9','Bakış açısı',['Metin','Beden','Mekân'],['İki oyuncu, metnin duraklarını aynı çizgi üzerinde deniyor.','Oyuncular replikler arasındaki mesafeyi adımlarla değiştiriyor.','Aynı karşılaşma, farklı yüksekliklerdeki iki oyun alanına taşınıyor.']],
 ][i]
+if(i===0){modes.push('Hibrit VR');notes.push('İki yanda altışar seyirci oturuyor. Gözlüklerinde salonun boş hâlini görüyorlar. Aralarından geçen oyuncunun görüntüsü arka duvara birkaç saniye gecikmeyle yansıyor.')}
 const box=document.createElement('section')
 box.className='scene';box.style.setProperty('--tone',tone);box.setAttribute('aria-label',title)
 box.innerHTML='<header><span>0'+(i+1)+'　/　'+title+'</span><span>ETKİLEŞİMLİ ESKİZ</span></header><canvas width="1200" height="876" role="img"></canvas><label class="adjust">'+slider+'<input type="range" min="0" max="100" aria-label="'+slider+'"><output></output></label><footer><div class="modes">'+modes.map(m=>'<button>'+m+'</button>').join('')+'</div><button class="play"></button></footer><p aria-live="polite"></p>'
@@ -20,7 +21,7 @@ if(key==='xlimbo'&&document.querySelector('#visions')){
 document.querySelector('main').insertAdjacentHTML('beforeend','<a class="next-scene" href="'+next+'.html"><span>SONRAKİ PROJE</span><strong>'+window.PROJECTS[next].title+' ↗</strong></a>')
 const $=s=>box.querySelector(s),canvas=$('canvas'),ctx=canvas.getContext('2d'),range=$('input'),play=$('.play'),buttons=[...box.querySelectorAll('.modes button')],pi=Math.PI,{sin,cos}=Math,white='#eeeae1',dim='#ffffff32',reduce=matchMedia('(prefers-reduced-motion:reduce)')
 ctx.scale(2,2)
-let mode=0,phase=0,value=i===1?.04:.5,angle=0,time=0,last=0,paused=reduce.matches||localStorage.stagePaused==='yes',visible=!box.hidden,frame=0
+let vr=0,mode=0,phase=0,value=i===1?.04:.5,angle=0,time=0,last=0,paused=reduce.matches||localStorage.stagePaused==='yes',visible=!box.hidden,frame=0
 function path(pts,fill,stroke,w=1){
  ctx.beginPath();pts.forEach(([x,y],k)=>k?ctx.lineTo(x,y):ctx.moveTo(x,y))
  if(fill){ctx.closePath();ctx.fillStyle=fill;ctx.fill()}
@@ -59,24 +60,61 @@ function stage(){
  for(let j=-3;j<4;j+=3)line([pt(j,-4,3.9),pt(j,4,3.9)],dim)
  }
  if(i===0){
+ const mix=paused?+(mode===3):vr
+ if(mix>.001){
+ ctx.save();ctx.globalAlpha=mix
+ const wall=(x,z)=>pt(x,-3.97,z)
+ path([wall(-4.7,.37),wall(4.7,.37),wall(4.7,3.76),wall(-4.7,3.76)],'#191943',tone)
+ for(let j=0;j<33;j++){
+ const wave=[]
+ for(let k=0;k<=72;k++){
+ const x=k/72*9.3-4.65
+ wave.push(wall(x,2.03+(j-16)*.056+.43*sin(x*1.25+j*.1-time)+.22*cos(2*x-time*.6+j*.23)))
+ }
+ line(wave,j<17?'#8982ffad':'#68efeb9e',1.35)
+ }
+ for(let j=3;j>=0;j--){
+ const t=time-2-j*.18
+ ctx.globalAlpha=mix*(j?.18:.95)
+ person(2*sin(t*.8),-3.97,1.12,'#f5e9ca',t*3)
+ }
+ ctx.restore()
+ }
  let seats=[]
  for(let n=0;n<30;n++){
  let p=[(n%10-4.5)*.87,1+Math.floor(n/10)*.96],q=[(n%5-2)*1.36,(n<15?-1:1)*(1.58+Math.floor(n%15/5)*.91)],r=n<16?[(n%8-3.5)*.95,n<8?-3.15:3.15]:[n<23?-4.36:4.36,(n-16)%7*.8-2.4]
  const a=p.map((v,k)=>phase<=1?v+(q[k]-v)*phase:q[k]+(r[k]-q[k])*(phase-1))
- seats.push(a)}
+ const slot=n%15,dir=n<15?-1:1
+ if(slot>=6&&mix>.999)continue
+ seats.push([a[0]*(1-mix)+(slot%6-2.5)*1.42*mix,a[1]*(1-mix)+dir*2.52*mix,slot<6?1:1-mix,dir])}
  const yy=Math.min(phase-1,0)*1.8
  block(-2.9,yy-1.04,.18,5.8,2.08,.11,'#514780')
- seats.sort((a,b)=>pt(...a)[1]-pt(...b)[1]).forEach(([x,y])=>{
+ seats.sort((a,b)=>pt(...a)[1]-pt(...b)[1]).forEach(([x,y,alpha,dir])=>{
+ ctx.save();ctx.globalAlpha=alpha
  block(x-.28,y-.27,.18,.56,.54,.32,'#9996b8')
  const side=phase>1.5&&Math.abs(x)>4
  block(x+(side?(x>0?.21:-.28):-.28),y+(side?-.27:(y>0?.20:-.27)),.5,side?.07:.56,side?.54:.07,.46,'#e1dcff')
+ if(mix>.01&&alpha===1){
+ ctx.globalAlpha=mix
+ const [a,b]=pt(x,y,.54)
+ line([[a,b-17],[a,b-3]],'#655da7',11)
+ for(const d of [-1,1]){
+ line([[a+5*d,b-14],[a+7*d,b-6],[a+3*d,b-3]],'#b4adce',3)
+ line([[a+3*d,b],[a+4*d-6*dir,b+6*dir],[a+4*d-6*dir,b+6*dir+9]],'#797698',4)
+ }
+ dot(a,b-23,6,'#b19e91')
+ line([[a-6,b-24],[a+6,b-24]],white,2)
+ const u=a-dir*4,v=b-24+dir*1.7
+ rect(u-6,v-3,12,7,white);rect(u-4,v-2,8,4,'#202140')
+ }
+ ctx.restore()
  })
  for(const x of [-2.6,2.6]){
  const A=pt(x,-1,3.9),B=pt(x*.32,yy,.32)
  dot(...A,5,white);path([A,[B[0]-44,B[1]],[B[0]+44,B[1]]],tone+'22')
  dot(...B,44,tone+'25',tone+'55',14);halo(...B,88,tone+'38')}
- person(.5*sin(time),yy,.3,white,time*2)
- label('30 / SEYİRCİ',26,414,tone)
+ person(.5*sin(time)*(1-mix)+2*sin(time*.8)*mix,yy,.3,white,time*(2+mix))
+ label(mode===3?'12 / VR   +   1 / OYUNCU':'30 / SEYİRCİ',26,414,tone)
  }else if(lab){
  for(let n=-3;n<=3;n++)line([pt(n,-.32,.22),pt(n,.32,.22)],tone,2)
  const h=Math.max(0,phase-1)
@@ -154,6 +192,7 @@ function shadow(){
  dot(300+a*210,405,5,tone);halo(300+a*210,405,38,'#ffb33866')
 }
 function draw(){
+ if(paused&&i===0){vr=+(mode===3);phase=mode===3?1:mode}
  ctx.clearRect(0,0,600,438)
  for(let x=12;x<600;x+=32)line([[x,20],[x,423]],'#ffffff0b')
  for(let y=24;y<428;y+=32)line([[12,y],[588,y]],'#ffffff0b')
@@ -168,7 +207,9 @@ function controls(){
 function loop(now){
  frame=0;if(!visible||paused||document.hidden)return
  const dt=Math.min((now-last)/1000,.06);last=now
- time+=dt;phase+=(mode-phase)*Math.min(1,dt*5)
+ time+=dt;const target=i===0&&mode===3?1:mode
+ phase+=(target-phase)*Math.min(1,dt*5)
+ vr+=((mode===3?1:0)-vr)*Math.min(1,dt*4)
  if(i===1){
  value+=dt/19
  if(value>=1){value=1;paused=true;controls()}
@@ -196,5 +237,15 @@ canvas.onlostpointercapture=()=>pointer=null
 new IntersectionObserver(([e])=>{visible=e.isIntersecting;schedule()}).observe(box)
 document.addEventListener('visibilitychange',schedule)
 reduce.addEventListener('change',()=>{if(reduce.matches){paused=true;phase=mode;controls();draw()}})
+if(i===0){
+ const intro=document.querySelector('.plan h3 + p')
+ if(intro)intro.textContent='Dört farklı düzeni deneyin. Hibrit VR’da on iki koltuk karşılıklı iki sıra oluşturuyor. Sahneye başka bir açıdan bakmak için çizimi sürükleyin.'
+ const activate=()=>{
+ if(location.hash==='#hibrit-vr'){
+ buttons[3].click()
+ requestAnimationFrame(()=>document.querySelector('#stage-slot')?.scrollIntoView({block:'center',behavior:'instant'}))
+ }}
+ addEventListener('hashchange',activate);activate()
+}
 range.value=value*100;controls();draw();schedule()
 })()
