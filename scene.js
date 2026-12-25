@@ -7,6 +7,7 @@ const [title,tone,slider,modes,notes]=[
 ['PROVA ALANI','#97e8d9','Bakış açısı',['Metin','Beden','Mekân'],['İki oyuncu, metnin duraklarını aynı çizgi üzerinde deniyor.','Oyuncular replikler arasındaki mesafeyi adımlarla değiştiriyor.','Aynı karşılaşma, farklı yüksekliklerdeki iki oyun alanına taşınıyor.']],
 ][i]
 if(i===0){modes.push('Hibrit VR');notes.push('İki yanda altışar seyirci oturuyor. Gözlüklerinde salonun boş hâlini görüyorlar. Aralarından geçen oyuncunun görüntüsü arka duvara birkaç saniye gecikmeyle yansıyor.')}
+if(i===0){modes.push('Sarmalayıcı Sanat');notes.push('Koltuklar çekiliyor. Seyircilerin adımları zemine yansıtılan çizgilerin yönünü değiştiriyor. Dalgalar dört duvara yayılıyor.')}
 const box=document.createElement('section')
 box.className='scene';box.style.setProperty('--tone',tone);box.setAttribute('aria-label',title)
 box.innerHTML='<header><span>0'+(i+1)+'　/　'+title+'</span><span>ETKİLEŞİMLİ ESKİZ</span></header><canvas width="1200" height="876" role="img"></canvas><label class="adjust">'+slider+'<input type="range" min="0" max="100" aria-label="'+slider+'"><output></output></label><footer><div class="modes">'+modes.map(m=>'<button>'+m+'</button>').join('')+'</div><button class="play"></button></footer><p aria-live="polite"></p>'
@@ -48,6 +49,76 @@ function person(x,y,z,f,t=0){
  line([[a+3*d,b-32],[a+7*d,b-25],[a+d*(7-step),b-19]],f,2.6)}
  line([[a,b-31],[a,b-18]],f,8);dot(a,b-41,5,f)
 }
+let immersion=0, surfaces
+function installation(opacity){
+ const t=time, visitors=[
+  [-2.7+1.25*sin(t*.49),1.95*cos(t*.36),t*3.2],
+  [2.75+1.1*cos(t*.41),2.3*sin(t*.32+.9),t*3.8],
+  [.25+.8*sin(t*.52),2.55*sin(t*.38-1),t*4.1]
+ ]
+ // Local coordinates on the floor and four walls, shared along each seam.
+ if(!surfaces){
+  const panel=(o,u,v,front)=>{
+   const surface=document.createElement('canvas')
+   surface.width=Math.round(18*Math.hypot(...u));surface.height=Math.round(18*Math.hypot(...v))
+   const c=surface.getContext('2d'),pixels=c.createImageData(surface.width,surface.height)
+   return {o,u,v,front,surface,c,pixels,stamp:-1}
+  }
+  const X=[10,0,0],Y=[0,8,0],Z=[0,0,3.72],O=[-5,-4,.18]
+  surfaces=[panel(O,X,Z,()=>cos(angle)<0),panel(O,Y,Z,()=>sin(angle)<0),
+   panel([-5,4,.18],X,Z,()=>cos(angle)>0),panel([5,-4,.18],Y,Z,()=>sin(angle)>0),panel(O,X,Y,()=>false)]
+ }
+ function project(panel){
+  const {o,u,v,front,surface,c,pixels}=panel
+  const {width:w,height:h}=surface,stamp=Math.floor(t*20)
+  if(panel.stamp!==stamp){
+   panel.stamp=stamp
+   const data=pixels.data
+   for(let row=0,k=0;row<h;row++){
+    const r=row/(h-1),z=r*v[2],sy=o[1]+r*v[1]
+    for(let col=0;col<w;col++){
+     const x=o[0]+u[0]*col/(w-1),y=sy+u[1]*col/(w-1)
+     let f=.81*sin(.88*x+.37*y+.68*t+z)+.73*cos(y*1.04-.54*t+z*.78)+.44*sin(x*.62-y*.86-.41*t-z)
+     let glow=0
+     for(const [a,b] of visitors){
+      const d=Math.sqrt((x-a)**2+(y-b)**2+z*z)
+      f+=1.22*cos(2.6*d-1.75*t)/(1+.32*d*d)
+      glow+=1/(1+3*d*d)
+     }
+     const wave=.5+.5*cos(13*f-1.3*t),ridge=wave*wave*wave*wave*wave
+     const tint=.5+.5*sin(.52*x-.41*y+.4*t+f)
+     const light=(.21+.48*wave+.79*ridge)*(.55+.45*cos(2.2*f-t*.36))
+     data[k++]=16+light*(138-113*tint)+156*glow+ridge*26
+     data[k++]=14+light*(57+151*tint)+120*glow+ridge*31
+     data[k++]=42+light*184+ridge*37+73*glow
+     data[k++]=255
+    }
+   }
+   c.putImageData(pixels,0,0)
+  }
+  const [x,y]=pt(...o),[a,b]=pt(...o.map((n,i)=>n+u[i])),[d,e]=pt(...o.map((n,i)=>n+v[i]))
+  ctx.save()
+  ctx.globalAlpha=opacity*(front() ? .16 : 1)
+  ctx.transform((a-x)/w,(b-y)/w,(d-x)/h,(e-y)/h,x,y)
+  ctx.drawImage(surface,0,0);ctx.restore()
+ }
+ surfaces.forEach(s=>{if(!s.front())project(s)})
+ ctx.save();ctx.globalAlpha=opacity
+ visitors.sort((a,b)=>pt(a[0],a[1])[1]-pt(b[0],b[1])[1])
+ for(const [x,y,step] of visitors){
+  const [a,b]=pt(x,y,.2)
+  for(let j=0;j<2;j++){
+   const rad=(time*.62+j*.5)%1
+   ctx.globalAlpha=opacity*(1-rad)*.9
+   dot(a,b,8+rad*34,null,'#a3fff5',4+rad*18)
+  }
+  ctx.globalAlpha=opacity
+  halo(a,b-18,37,'#0b091ee0')
+  person(x,y,.21,'#fff7df',step)
+ }
+ ctx.restore()
+ surfaces.forEach(s=>{if(s.front())project(s)})
+}
 function stage(){
  angle=.44+(value-.5)*pi/2+.06*sin(time*.55)
  const lab=i===3
@@ -60,9 +131,12 @@ function stage(){
  for(let j=-3;j<4;j+=3)line([pt(j,-4,3.9),pt(j,4,3.9)],dim)
  }
  if(i===0){
+ const clear=Math.min(1,immersion*1.65), fade=1-clear*clear
+ if(clear<1){
+ ctx.save();ctx.globalAlpha=fade
  const mix=paused?+(mode===3):vr
  if(mix>.001){
- ctx.save();ctx.globalAlpha=mix
+ ctx.save();ctx.globalAlpha=fade*mix
  const wall=(x,z)=>pt(x,-3.97,z)
  path([wall(-4.7,.37),wall(4.7,.37),wall(4.7,3.76),wall(-4.7,3.76)],'#191943',tone)
  for(let j=0;j<33;j++){
@@ -75,7 +149,7 @@ function stage(){
  }
  for(let j=3;j>=0;j--){
  const t=time-2-j*.18
- ctx.globalAlpha=mix*(j?.18:.95)
+ ctx.globalAlpha=fade*mix*(j?.18:.95)
  person(2*sin(t*.8),-3.97,1.12,'#f5e9ca',t*3)
  }
  ctx.restore()
@@ -90,12 +164,13 @@ function stage(){
  const yy=Math.min(phase-1,0)*1.8
  block(-2.9,yy-1.04,.18,5.8,2.08,.11,'#514780')
  seats.sort((a,b)=>pt(...a)[1]-pt(...b)[1]).forEach(([x,y,alpha,dir])=>{
- ctx.save();ctx.globalAlpha=alpha
+ ctx.save();ctx.globalAlpha=fade*alpha
+ x+=(Math.sign(x)||dir)*(4.7-Math.abs(x))*clear
  block(x-.28,y-.27,.18,.56,.54,.32,'#9996b8')
  const side=phase>1.5&&Math.abs(x)>4
  block(x+(side?(x>0?.21:-.28):-.28),y+(side?-.27:(y>0?.20:-.27)),.5,side?.07:.56,side?.54:.07,.46,'#e1dcff')
  if(mix>.01&&alpha===1){
- ctx.globalAlpha=mix
+ ctx.globalAlpha=fade*mix
  const [a,b]=pt(x,y,.54)
  line([[a,b-17],[a,b-3]],'#655da7',11)
  for(const d of [-1,1]){
@@ -114,7 +189,10 @@ function stage(){
  dot(...A,5,white);path([A,[B[0]-44,B[1]],[B[0]+44,B[1]]],tone+'22')
  dot(...B,44,tone+'25',tone+'55',14);halo(...B,88,tone+'38')}
  person(.5*sin(time)*(1-mix)+2*sin(time*.8)*mix,yy,.3,white,time*(2+mix))
- label(mode===3?'12 / VR   +   1 / OYUNCU':'30 / SEYİRCİ',26,414,tone)
+ ctx.restore()
+ }
+ if(immersion>.28)installation(Math.min(1,(immersion-.28)/.72))
+ label(mode===4?'360° / ZEMİN + DÖRT DUVAR':mode===3?'12 / VR   +   1 / OYUNCU':'30 / SEYİRCİ',26,414,tone)
  }else if(lab){
  for(let n=-3;n<=3;n++)line([pt(n,-.32,.22),pt(n,.32,.22)],tone,2)
  const h=Math.max(0,phase-1)
@@ -192,7 +270,7 @@ function shadow(){
  dot(300+a*210,405,5,tone);halo(300+a*210,405,38,'#ffb33866')
 }
 function draw(){
- if(paused&&i===0){vr=+(mode===3);phase=mode===3?1:mode}
+ if(paused&&i===0){immersion=+(mode===4);vr=+(mode===3);phase=mode>=3?1:mode}
  ctx.clearRect(0,0,600,438)
  for(let x=12;x<600;x+=32)line([[x,20],[x,423]],'#ffffff0b')
  for(let y=24;y<428;y+=32)line([[12,y],[588,y]],'#ffffff0b')
@@ -207,7 +285,8 @@ function controls(){
 function loop(now){
  frame=0;if(!visible||paused||document.hidden)return
  const dt=Math.min((now-last)/1000,.06);last=now
- time+=dt;const target=i===0&&mode===3?1:mode
+ time+=dt;if(i===0)immersion=Math.max(0,Math.min(1,immersion+(mode===4?1:-1)*dt*.88))
+ const target=i===0&&mode>=3?1:mode
  phase+=(target-phase)*Math.min(1,dt*5)
  vr+=((mode===3?1:0)-vr)*Math.min(1,dt*4)
  if(i===1){
@@ -239,10 +318,11 @@ document.addEventListener('visibilitychange',schedule)
 reduce.addEventListener('change',()=>{if(reduce.matches){paused=true;phase=mode;controls();draw()}})
 if(i===0){
  const intro=document.querySelector('.plan h3 + p')
- if(intro)intro.textContent='Dört farklı düzeni deneyin. Hibrit VR’da on iki koltuk karşılıklı iki sıra oluşturuyor. Sahneye başka bir açıdan bakmak için çizimi sürükleyin.'
+ if(intro)intro.textContent='Beş düzeni deneyin. Seyircinin sahneyi karşıdan izlediği bir salondan, içinde dolaştığı bir yerleştirmeye geçin. Bakış açısını değiştirmek için çizimi sürükleyin.'
  const activate=()=>{
- if(location.hash==='#hibrit-vr'){
- buttons[3].click()
+ const art=location.hash==='#immersive-art'||location.hash==='#sarmalayici-sanat'
+ if(art||location.hash==='#hibrit-vr'){
+ buttons[art?4:3].click()
  requestAnimationFrame(()=>document.querySelector('#stage-slot')?.scrollIntoView({block:'center',behavior:'instant'}))
  }}
  addEventListener('hashchange',activate);activate()
