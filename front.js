@@ -18,7 +18,7 @@ const split=one('.split-shot')
 if(!split)return
 const range=one('.split-shot input'),pic=one('.frame>img'),back=one('.split-shot img'),caption=one('.hero-portrait figcaption span'),replay=one('#replay')
 const images=[pic,...all('.work-card img')].map(el=>[el.src,el.alt])
-const labels=['SAHNE ↔ VR · YAPAY ZEKÂ YORUMU','YÜKSEK / OVERSPILL','EMPATOPYA','VUR / YAĞMALA / YENİDEN']
+const labels=['SAHNE ↔ VR','YÜKSEK / OVERSPILL','EMPATOPYA','VUR / YAĞMALA / YENİDEN']
 let index=0,raf=0,touched=false
 function set(v){
  range.value=v;split.style.setProperty('--pos',v+'%')

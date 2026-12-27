@@ -2,7 +2,6 @@ function mountProjectView(sketch,key){
  const en=document.documentElement.lang==='en'
  const tr=(a,b)=>en?b:a
  const asset=en?'../':''
- const concept=tr('Yapay zekâ ile konsept görselleştirmesi','AI concept visualisation')
  const data={
  hezarfen:[tr('Uçuşu dene','Explore flight'),['hezarfen.webp',tr('Galata’dan Üsküdar’a','Galata to Üsküdar'),tr('Galata Kulesi önünde VR uçuş deneyimi','VR flight experience overlooking Galata Tower')]],
  karagoz3005:[tr('Işığı değiştir','Move the light'),['karagoz.webp',tr('Gölge perdesi ve VR','Shadow theatre and VR'),tr('Karagöz ve Hacivat perdesinin önünde VR gözlüklü seyirci','Spectator in a headset facing the Karagöz and Hacivat screen')]],
@@ -20,7 +19,7 @@ function mountProjectView(sketch,key){
  const q=s=>container.querySelector(s)
  const [still,explore]=container.querySelectorAll('button'),figure=q('figure'),image=q('img')
  q('.view-switch').setAttribute('aria-label',tr('Proje görünümü','Project view'))
- still.textContent=lab?tr('Sahne fotoğrafları','Stage photos'):tr('Konsept görseli','Concept image')
+ still.textContent=lab?tr('Sahne fotoğrafları','Stage photos'):tr('Görsel','Image')
  explore.textContent=action+' ↗'
  let index=0
  function photo(n){
@@ -29,7 +28,8 @@ function mountProjectView(sketch,key){
   image.src=asset+name
   image.alt=lab?caption:detail
   q('strong').textContent=caption
-  q('small').textContent=lab?'0'+(index+1)+' / 04　'+detail:concept
+  if(lab)q('small').textContent='0'+(index+1)+' / 04　'+detail
+  else q('small')?.remove()
  }
  if(lab){
   for(const dir of [-1,1]){

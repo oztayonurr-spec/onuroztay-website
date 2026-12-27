@@ -4,10 +4,10 @@ const choices={
  sahne:['Performance or workshop invitation',q('.proposal').textContent,'../cb96a9470b5e.jpeg','Yüksek / Theatre archive','theatre'],
  akademik:['Academic collaboration','Get in touch about joint research, seminars or speaking invitations on live performance, VR and audience experience.','../photos/b8367ae0bdba.webp','VR / Doctoral research','academic'],
  basin:['Press and interview enquiry','For interviews and filming, please include the publication, topic and preferred date.','../ef4a95b62ff8.jpeg','Empatopya / Press','press'],
- projeler:['Project collaboration','Tell me about an idea we might develop together, or select a project above.','../immersive.webp','Projects / AI visualisation','projects'],
- xlimbo:['X:Limbo — Collaboration','I welcome performance proposals, digital art, technical partnerships and sponsorship enquiries for X:Limbo in Kadıköy.','../circle.webp','X:Limbo / AI visualisation','xlimbo'],
- hezarfen:['Hezarfen Digital Experience','Let’s discuss exhibitions, design and technology partnerships for a virtual flight from Galata to Üsküdar.','../hezarfen.webp','Hezarfen / AI visualisation','hezarfen'],
- karagoz3005:['Karagöz–Hacivat VR','Get in touch about the research proposal bringing together shadow theatre and virtual reality.','../karagoz.webp','Karagöz–Hacivat VR / AI visualisation','karagoz3005'],
+ projeler:['Project collaboration','Tell me about an idea we might develop together, or select a project above.','../immersive.webp','Projects','projects'],
+ xlimbo:['X:Limbo — Collaboration','I welcome performance proposals, digital art, technical partnerships and sponsorship enquiries for X:Limbo in Kadıköy.','../circle.webp','X:Limbo','xlimbo'],
+ hezarfen:['Hezarfen Digital Experience','Let’s discuss exhibitions, design and technology partnerships for a virtual flight from Galata to Üsküdar.','../hezarfen.webp','Hezarfen','hezarfen'],
+ karagoz3005:['Karagöz–Hacivat VR','Get in touch about the research proposal bringing together shadow theatre and virtual reality.','../karagoz.webp','Karagöz–Hacivat VR','karagoz3005'],
  tiyatrolab:['Tiyatro Lab','Contact me about rehearsals, student productions and workshops at Tiyatro Lab.','../29a7a9ceaa61.jpeg','Vur / Yağmala / Yeniden · Tiyatro Lab','tiyatrolab']
 }
 const select=q('select'),address=q('.address span'),status=q('.address small'),tabs=root.querySelectorAll('.topics button')

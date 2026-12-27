@@ -4,10 +4,10 @@ const choices={
  sahne:['Sahne ve atölye daveti',q('.proposal').textContent,'cb96a9470b5e.jpeg','Yüksek　/　Tiyatro arşivi','theatre'],
  akademik:['Akademik iş birliği','Canlı performans, VR ve seyirci deneyimi üzerine ortak araştırmalar, seminerler ve konuşma davetleri için yazabilirsiniz.','photos/b8367ae0bdba.webp','VR　/　Doktora araştırması','academic'],
  basin:['Söyleşi ve basın talebi','Söyleşi ya da çekim için yayın adını, konuyu ve düşündüğünüz tarihi paylaşabilirsiniz.','ef4a95b62ff8.jpeg','Empatopya　/　Basında','press'],
- projeler:['Proje iş birliği','Birlikte geliştirebileceğimiz bir fikriniz varsa anlatın. Belirli bir çalışma için yukarıdan proje adını seçebilirsiniz.','immersive.webp','Proje arşivi　/　Yapay zekâ görseli','projects'],
- xlimbo:['X:Limbo — İş birliği','Kadıköy’de geliştirdiğim X:Limbo için performans, dijital sanat, teknik ortaklık ve sponsorluk önerilerinizi bekliyorum.','circle.webp','X:Limbo　/　Yapay zekâ görseli','xlimbo'],
- hezarfen:['Hezarfen Dijital Deneyim','Galata’dan Üsküdar’a uzanan sanal uçuş deneyimi için sergileme, tasarım ve teknoloji ortaklıklarını konuşabiliriz.','hezarfen.webp','Hezarfen　/　Yapay zekâ görseli','hezarfen'],
- karagoz3005:['Karagöz–Hacivat VR','Gölge oyunu ve sanal gerçekliği bir araya getiren araştırma önerisiyle ilgili bana yazabilirsiniz.','karagoz.webp','Karagöz–Hacivat VR　/　Yapay zekâ görseli','karagoz3005'],
+ projeler:['Proje iş birliği','Birlikte geliştirebileceğimiz bir fikriniz varsa anlatın. Belirli bir çalışma için yukarıdan proje adını seçebilirsiniz.','immersive.webp','Proje arşivi','projects'],
+ xlimbo:['X:Limbo — İş birliği','Kadıköy’de geliştirdiğim X:Limbo için performans, dijital sanat, teknik ortaklık ve sponsorluk önerilerinizi bekliyorum.','circle.webp','X:Limbo','xlimbo'],
+ hezarfen:['Hezarfen Dijital Deneyim','Galata’dan Üsküdar’a uzanan sanal uçuş deneyimi için sergileme, tasarım ve teknoloji ortaklıklarını konuşabiliriz.','hezarfen.webp','Hezarfen','hezarfen'],
+ karagoz3005:['Karagöz–Hacivat VR','Gölge oyunu ve sanal gerçekliği bir araya getiren araştırma önerisiyle ilgili bana yazabilirsiniz.','karagoz.webp','Karagöz–Hacivat VR','karagoz3005'],
  tiyatrolab:['Tiyatro Lab','Tiyatro Lab’in prova süreci, öğrenci yapımları ve atölyeler hakkında bana yazabilirsiniz.','29a7a9ceaa61.jpeg','Vur / Yağmala / Yeniden　·　Tiyatro Lab','tiyatrolab']
 }
 const select=q('select'),address=q('.address span'),status=q('.address small'),tabs=root.querySelectorAll('.topics button')
