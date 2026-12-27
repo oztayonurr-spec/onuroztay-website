@@ -383,7 +383,19 @@ em{font-family:Georgia,Times,serif;font-weight:400}
 .hf-welcome{margin:clamp(22px,3vw,52px) 0 0}
 #alan-modeli .hf-site{margin-top:36px}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){html:not(.still) .hf-photo a:hover img{transform:scale(1.025)}}
-</style></head>
+</style><style>#alan-modeli .hf-choice{margin-top:38px;display:flex;flex-wrap:wrap;gap:6px}
+#alan-modeli .hf-site{margin:14px 0 0}
+.hf-site[hidden]{display:none!important}
+.hf-site p,.hf-disclose{font:16px/1.5 Arial,sans-serif;max-width:76ch;margin:8px 0 16px}
+#pd-questions{gap:clamp(18px,2vw,36px);background:none;border:0;align-items:start}
+#pd-questions article{min-width:0;padding:0;background:transparent}
+#pd-questions .hf-photo{width:100%;margin:0 0 20px}
+#pd-questions .hf-photo span{font:20px Arial;color:white}
+#pd-questions h3{margin:10px 0 16px;font-size:clamp(25px,2.25vw,42px)}
+#pd-questions article>span{font:600 12px monospace;color:inherit}
+#odalar{scroll-margin-top:85px}
+.hf-disclose{font-size:13px;margin-top:28px}
+@media(max-width:850px){#pd-questions{grid-template-columns:1fr;gap:42px}}</style></head>
 <body data-page="projects">
 <div class="noise" aria-hidden="true"></div><div class="viewport-grid" aria-hidden="true"></div><div class="cursor-orbit" aria-hidden="true"></div>
 <header class="site-header">
@@ -410,7 +422,7 @@ em{font-family:Georgia,Times,serif;font-weight:400}
 <div class="hm-top" style="margin-bottom:16px"><small>Kesik çizgi yaya rotasını gösterir. Ayrıntı için bir durak seçin.</small><button class="hm-play"></button></div>
 <div class="hm-tabs"><button><b>01</b>Karşılama</button><button><b>02</b>Galata</button><button><b>03</b>Uçuş</button><button><b>04</b>Üsküdar</button><button><b>05</b>Odalar</button><button><b>06</b>Çıkış</button></div>
 <div class="hm-detail" aria-live="polite"><div><span class="hm-m"></span><h3 class="hm-name"></h3></div><p class="hm-copy"></p></div>
-<p class="hm-note">Kavramsal yerleşim önerisi. Alan uzunluğu 100 m, varsayılan genişlik 30 m. Örnek uçuş hattı 20. metreden 70. metreye uzanır. Mavi bant Boğaz’ı simgeler. Dekor yükseklikleri ve uçuş eğimi temsilidir. Uygulama için saha ölçümü ve mühendislik değerlendirmesi gerekir.</p><figure class="hf-photo hf-site"><a href="hezarfen-alan.webp" target="_blank" rel="noopener" aria-label="Görseli büyüt — Galata’dan Üsküdar’a · Alanın genel görünümü"><img loading="lazy" decoding="async" src="hezarfen-alan.webp" width="1889" height="833" alt="Kule dekoru, Boğaz’ı simgeleyen mavi zemin, uçuş hattı ve meydanın kuşbakışı tasarımı"><span aria-hidden="true">↗</span></a><figcaption><strong>Galata’dan Üsküdar’a · Alanın genel görünümü</strong> Yapay zekâ ile hazırlanmış konsept görseli</figcaption></figure>
+<p class="hm-note">Kavramsal yerleşim önerisi. Alan uzunluğu 100 m, varsayılan genişlik 30 m. Örnek uçuş hattı 20. metreden 70. metreye uzanır. Mavi bant Boğaz’ı simgeler. Dekor yükseklikleri ve uçuş eğimi temsilidir. Uygulama için saha ölçümü ve mühendislik değerlendirmesi gerekir.</p><div class="hf-choice" role="group" aria-label="Kurulum örnekleri"><button aria-pressed="true">Teknoloji festivali</button><button aria-pressed="false">Park alanı</button></div><figure class="hf-photo hf-site"><a href="hezarfen-festival.webp" target="_blank" rel="noopener" aria-label="Görseli büyüt — Festival alanı"><img loading="lazy" decoding="async" src="hezarfen-festival.webp" width="1536" height="1024" alt="Uçakların ve teknoloji çadırlarının arasında kule, uçuş hattı, yaya yolu ve atölyeler"><span aria-hidden="true">↗</span></a><figcaption><strong>Teknoloji festivali için örnek yerleşim</strong> Yapay zekâ ile hazırlanmış konsept görseli</figcaption><p>Bu örnekte Galata Kulesi festivalin ana yürüyüş yoluna bakıyor. Ağaçların altından ilerleyen ziyaretçiler uçuş sırasına girmeden Üsküdar Meydanı’na ve üç deneyim odasına ulaşabiliyor.</p></figure><figure class="hf-photo hf-site" hidden><a href="hezarfen-alan.webp" target="_blank" rel="noopener" aria-label="Görseli büyüt — Galata’dan Üsküdar’a · Alanın genel görünümü"><img loading="lazy" decoding="async" src="hezarfen-alan.webp" width="1889" height="833" alt="Kule dekoru, Boğaz’ı simgeleyen mavi zemin, uçuş hattı ve meydanın kuşbakışı tasarımı"><span aria-hidden="true">↗</span></a><figcaption><strong>Galata’dan Üsküdar’a · Alanın genel görünümü</strong> Yapay zekâ ile hazırlanmış konsept görseli</figcaption></figure>
 </section>
 
 <section class="section project-journey-section">
@@ -418,9 +430,9 @@ em{font-family:Georgia,Times,serif;font-weight:400}
  <div id="pd-journey" class="journey-score"></div>
 </section>
 
-<section class="section light">
-  <div class="section-index">04 / DENEYİM ODALARI</div>
-  <div id="pd-questions" class="question-grid"></div>
+<section id="odalar" class="section light">
+<div class="section-index">04 / DENEYİM ODALARI</div>
+  <div id="pd-questions" class="question-grid"><article><figure class="hf-photo"><a href="hezarfen-oda.webp" target="_blank" rel="noopener" aria-label="Görseli büyüt — Hezarfen’in Odası"><img loading="lazy" decoding="async" src="hezarfen-oda.webp" width="1536" height="1024" alt="Ahşap masaya yerleştirilen ekranda kuş ve kanat çizimlerini inceleyen ziyaretçi"><span aria-hidden="true">↗</span></a></figure><span>01</span><h3>Hezarfen’in Odası</h3><p>Masadaki kâğıt ruloların ve mürekkep şişelerinin arasına bir dokunmatik ekran yerleştiriliyor. Ziyaretçi bir kuş seçip kanadının açılışını, uçuş notlarını ve proje için çizilen kanat taslaklarını yan yana inceleyebiliyor.</p></article><article><figure class="hf-photo"><a href="hezarfen-kanat.webp" target="_blank" rel="noopener" aria-label="Görseli büyüt — Kanat Odası"><img loading="lazy" decoding="async" src="hezarfen-kanat.webp" width="1536" height="1024" alt="Kanat maketinin yanında dokunmatik ekrandan kuş kanadı seçen iki ziyaretçi"><span aria-hidden="true">↗</span></a></figure><span>02</span><h3>Kanat Odası</h3><p>Duvardaki kartal, güvercin ve şahin çizimlerinden birini ekranda seçip Hezarfen’e o kuşun kanatlarını takıyorsunuz. Oyunda kartal hız, güvercin denge, şahin ise ani dönüşlerde çeviklik sağlıyor. İnişten sonra başka bir kanatla yeniden uçabilir, büyük kanat maketiyle fotoğraf çektirebilirsiniz.</p></article><article><figure class="hf-photo"><a href="hezarfen-atolye.webp" target="_blank" rel="noopener" aria-label="Görseli büyüt — Çocuk Atölyesi"><img loading="lazy" decoding="async" src="hezarfen-atolye.webp" width="1536" height="1024" alt="Çocuğun elindeki kırmızı ve turkuaz kanatlı Hezarfen çizimi ekranda Boğaz üzerinde uçuyor"><span aria-hidden="true">↗</span></a></figure><span>03</span><h3>Çocuk Atölyesi</h3><p>Çocuklar kâğıttaki Hezarfen’i boyuyor. Masadaki tarayıcı çizimi ekrana aktardığında, her çocuk kendi renkleriyle tanıdığı Hezarfen’in Galata’dan havalanıp Üsküdar’a uçuşunu izliyor.</p></article></div><p class="hf-disclose">Üç odanın görselleri yapay zekâ ile hazırlanmış tasarım önerileridir.</p>
 </section>
 
 <section class="section">
@@ -505,16 +517,6 @@ window.PROJECTS = {
         "HATIRA",
         "Oyunculardan biri katılımcıyı fotoğraf alanına götürür. Uçuş haberi, katılımcının fotoğrafıyla basılan temsili gazete sayfasında yer alır. Çıkışta bu sayfa ve Uçuş Pasaportu teslim edilir."
       ]
-    ],
-    "questions": [
-      "Hezarfen’in Odası",
-      "Kanat Odası",
-      "Çocuk Atölyesi"
-    ],
-    "roomText": [
-      "Ahşap masadaki ruloların ve mürekkep şişelerinin yanında bir ekran bulunur. Ziyaretçi, proje için hazırlanan kanat çizimlerini, uçuş notlarını ve kuş gözlemlerini ekranda inceler.",
-      "Oyunda kartal kanadıyla hız kazanırsınız ama yön değiştirmek güçleşir. Güvercin kanadı daha yavaş ve dengeli bir uçuş sağlar. Şahin kanadıyla ani dönüşleri deneyebilirsiniz. İnişten sonra başka bir kanat seçerek aynı rotayı karşılaştırabilirsiniz.",
-      "Çocuklar Hezarfen figürünü kâğıt üzerinde boyar. Taranan çizim, ekranda Galata Kulesi’nden havalanır. Çocuk, kendi boyadığı kanatları Boğaz üzerinde takip eder. Bu atölye, fiziksel uçuşa katılmadan da deneyimlenebilir."
     ],
     "components": [
       [
@@ -628,7 +630,6 @@ window.PROJECTS = {
   $("#pd-journey").innerHTML=(p.journey||[]).map(x=>`<article><span>${x[0]}</span><b>${x[1]}</b><p>${x[2]}</p></article>`).join("");
   $("#pd-phases").innerHTML=(p.phases||[]).map(x=>`<article><span>${x[0]}</span><h3>${x[1]}</h3><p>${x[2]}</p></article>`).join("");
   $("#pd-art").classList.add(p.artClass); $("#pd-art-label").textContent=p.artLabel;
-  $("#pd-questions").innerHTML=p.questions.map((x,i)=>`<article><span>0${i+1}</span><h3>${x}</h3><p>${p.roomText[i]}</p></article>`).join("");
   $("#pd-components").innerHTML=p.components.map((x,i)=>`<article><span>${String(i+1).padStart(2,"0")}</span><b>${x[0]}</b><p>${x[1]}</p></article>`).join("");
   $("#pd-facts").innerHTML=p.facts.map(x=>`<div><strong>${x[0]}</strong><span>${x[1]}</span></div>`).join("");
   const a=p.apparatus||["LIVE","AUDIENCE","VIRTUAL"];
@@ -790,4 +791,12 @@ new IntersectionObserver(([e])=>{visible=e.isIntersecting;schedule()}).observe(c
 document.addEventListener('visibilitychange',schedule);update()
 })()
 
-if(location.hash==='#alan-modeli')window.addEventListener('load',()=>document.getElementById('alan-modeli').scrollIntoView({behavior:'instant'}))</script></body></html>
+if(location.hash==='#alan-modeli')window.addEventListener('load',()=>document.getElementById('alan-modeli').scrollIntoView({behavior:'instant'}))</script><script>(()=>{
+const host=document.getElementById('alan-modeli')
+const choices=host.querySelectorAll('.hf-choice button')
+const photos=host.querySelectorAll('.hf-site')
+choices.forEach((b,i)=>b.onclick=()=>{
+ choices.forEach((button,j)=>button.setAttribute('aria-pressed',String(i===j)))
+ photos.forEach((f,j)=>f.hidden=i!==j)
+})
+})()</script></body></html>
