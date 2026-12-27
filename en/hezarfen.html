@@ -345,7 +345,7 @@ em{font-family:Georgia,Times,serif;font-weight:400}
 <style>
 #pd-phases span{font-size:clamp(20px,2.4vw,36px);letter-spacing:-.04em}
 #pd-phases h3{font:600 16px/1.2 Arial,sans-serif;margin:32px 0 10px}
-#pd-role{font-size:clamp(31px,3.4vw,54px);overflow-wrap:anywhere}
+
 #pd-phases article,#pd-components article{min-width:0;overflow-wrap:anywhere}
 #pd-questions h3{font:normal clamp(26px,3vw,44px)/1.05 Georgia,serif;letter-spacing:-.035em;margin:36px 0 18px}
 #pd-questions p,#pd-journey p{font:normal 17px/1.46 Georgia,serif;margin:0}
@@ -354,7 +354,27 @@ em{font-family:Georgia,Times,serif;font-weight:400}
 #pd-journey b,#pd-components b{font:600 12px/1.3 monospace;letter-spacing:.06em;margin:24px 0 10px}
 #pd-journey{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:700px){#pd-journey{grid-template-columns:1fr}#pd-journey article{min-height:0}#pd-journey span{font-size:36px}#pd-questions article{min-height:0}}
-</style></head>
+</style><style>#alan-modeli{background:#f1eee5;color:#233738;padding:clamp(24px,5vw,80px) 5vw;scroll-margin-top:75px;font-family:Arial,sans-serif}
+#alan-modeli *{box-sizing:border-box}
+#alan-modeli h2{font:normal clamp(35px,5vw,72px)/1.02 Georgia,serif;letter-spacing:-.05em;margin:14px 0}
+#alan-modeli h3{font:normal clamp(24px,3vw,42px)/1.1 Georgia,serif;margin:4px 0;letter-spacing:-.035em}
+#alan-modeli button,.hm-link{font:600 14px/1.3 Arial,sans-serif;background:transparent;color:inherit;border:1px solid #23373850;min-height:44px;padding:10px 14px;cursor:pointer;text-decoration:none;border-radius:0}
+.hm-link{display:inline-block;margin:20px 0 0;border-color:currentColor}
+.hm-top,.hm-view,.hm-detail,.hm-tabs{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.hm-top{justify-content:space-between}
+#alan-modeli button[aria-pressed="true"],#alan-modeli button:hover{background:#233738;color:white}
+#alan-modeli button:focus-visible{outline:3px solid #cb502c}
+#alan-modeli canvas{display:block;width:100%;height:auto;cursor:pointer}
+#alan-modeli small,#alan-modeli .hm-m{font:600 13px/1.4 monospace;letter-spacing:.04em;color:#994027}
+.hm-tabs{display:grid;grid-template-columns:repeat(6,1fr);align-items:stretch}
+#alan-modeli .hm-tabs button{text-align:left;padding:12px}
+.hm-tabs b{display:block;font:13px monospace;margin-bottom:7px}
+.hm-detail{display:grid;grid-template-columns:1fr 2fr;gap:3vw;padding:25px 0;min-height:155px}
+#alan-modeli .hm-copy{font:normal clamp(18px,1.6vw,24px)/1.45 Georgia,serif;margin:0}
+#alan-modeli .hm-note{border-top:1px solid #23373840;padding-top:15px;font:14px/1.5 Arial,sans-serif;margin:0}
+.hm-scroll{overflow-x:auto}
+@media(max-width:960px){.hm-tabs{grid-template-columns:repeat(3,1fr)}#alan-modeli canvas{min-width:740px}}
+@media(max-width:600px){.hm-tabs{grid-template-columns:1fr 1fr}.hm-detail{grid-template-columns:1fr}#alan-modeli button{padding:9px;font-size:13px}#alan-modeli .hm-tabs button{padding:9px}.hm-tabs b{display:inline;margin-right:6px}}</style></head>
 <body data-page="projects">
 <div class="noise" aria-hidden="true"></div><div class="viewport-grid" aria-hidden="true"></div><div class="cursor-orbit" aria-hidden="true"></div>
 <header class="site-header">
@@ -364,7 +384,7 @@ em{font-family:Georgia,Times,serif;font-weight:400}
 <a class="locale" lang="tr" hreflang="tr" aria-label="Türkçe" href="../hezarfen.html">TR</a></header>
 <main>
 <section class="project-detail-hero project-detail-v8">
-  <div class="pd-copy"><a class="back-link" href="projects.html">← PROJECT ARCHIVE</a><span id="pd-kicker" class="eyebrow">ISTANBUL / 17TH CENTURY</span><h1 id="pd-title">Hezarfen Digital Experience</h1><p id="pd-lead" class="lead">Inside Galata Tower, Evliya Çelebi calls you Ahmed. Moments later, you see seventeenth-century Istanbul from the air through the eyes of Hezarfen Ahmed Çelebi.</p><div id="pd-status" class="pd-status"></div></div>
+  <div class="pd-copy"><a class="back-link" href="projects.html">← PROJECT ARCHIVE</a><span id="pd-kicker" class="eyebrow">ISTANBUL / 17TH CENTURY</span><h1 id="pd-title">Hezarfen Digital Experience</h1><p id="pd-lead" class="lead">Inside Galata Tower, Evliya Çelebi calls you Ahmed. Moments later, you see seventeenth-century Istanbul from the air through the eyes of Hezarfen Ahmed Çelebi.</p><div id="pd-status" class="pd-status"></div><a class="hm-link" href="#alan-modeli">Explore the 100 m site model ↓</a></div>
   <div id="pd-art" class="project-art detail-art detail-art-v8"><span id="pd-art-label"></span><i></i><b class="wire-a"></b><b class="wire-b"></b><em class="depth-label">z / dramaturgical depth</em><div class="art-coordinates"><span>01: BODY</span><span>02: SPACE</span><span>03: MEDIA</span></div></div>
 </section>
 
@@ -374,13 +394,14 @@ em{font-family:Georgia,Times,serif;font-weight:400}
   <div class="project-detail-grid"><div><span class="section-index">01 / THE STORY</span><h2 id="pd-heading">You take off the headset. You’re still in Üsküdar.</h2></div><div class="copy"><div id="pd-body"><p>Hezarfen Digital Experience stages Evliya Çelebi’s account of a flight across the Bosphorus from the perspective of the person making it. The first scene opens in a study inside Galata Tower. Maps and sketches of wings cover the desk. Evliya Çelebi walks in and addresses you as Hezarfen.</p><p>At the top of the tower you can hear the wind and the market below. A zipline concealed in the tower set carries you forward as seventeenth-century Istanbul passes beneath you in VR. Eminönü and Topkapı Palace come into view. As the shore recedes, the sound of hooves gives way to gulls.</p><p>“He flew!” someone calls from the Üsküdar waterfront. Evliya Çelebi catches up with the crowd. The image fades. When you remove the headset, you find yourself on a physical set of the same shore, greeted by actors in period dress.</p></div><div id="pd-tags" class="tags"></div></div></div>
 </section>
 
-<section class="section light project-role-section">
- <div class="section-index">02 / PROJECT TEAM AND SCALE</div>
- <div class="role-grid">
-  <div><span>ONUR ÖZTAY</span><h2 id="pd-role"></h2></div>
-  <div id="pd-team" class="team-list"></div>
-  <div id="pd-scale" class="scale-list"></div>
- </div>
+<section id="alan-modeli" lang="en" aria-label="Galata to Üsküdar in 100 metres">
+<small>02 / HEZARFEN · SITE MODEL</small>
+<div class="hm-top"><h2>Galata to Üsküdar in 100 metres</h2><div class="hm-view"><button>Perspective</button><button>Plan view</button></div></div>
+<div class="hm-scroll" tabindex="0"><canvas width="2400" height="1060" role="img" aria-label="Galata Tower at 20 m and Üsküdar at 70 m. The dashed line shows a pedestrian route to the rooms without taking the flight."></canvas></div>
+<div class="hm-top" style="margin-bottom:16px"><small>Dashed line indicates the walking route. Select a stop to explore.</small><button class="hm-play"></button></div>
+<div class="hm-tabs"><button><b>01</b>Welcome</button><button><b>02</b>Galata</button><button><b>03</b>Flight</button><button><b>04</b>Üsküdar</button><button><b>05</b>Rooms</button><button><b>06</b>Exit</button></div>
+<div class="hm-detail" aria-live="polite"><div><span class="hm-m"></span><h3 class="hm-name"></h3></div><p class="hm-copy"></p></div>
+<p class="hm-note">Concept study for a 100 m site with an assumed width of 30 m. The illustrative flight runs from 20 m to 70 m. Blue represents the Bosphorus. Heights and slope are illustrative. Construction requires a site survey and engineering review.</p>
 </section>
 
 <section class="section project-journey-section">
@@ -422,602 +443,158 @@ em{font-family:Georgia,Times,serif;font-weight:400}
 <script>
 window.PROJECTS = {
   "xlimbo": {
-    "title": "X:Limbo",
-    "kicker": "ONUR ÖZTAY / PROJE SAHİBİ VE SANAT YÖNETMENİ",
-    "lead": "An independent space for experimental performance and research at the intersection of contemporary performing arts, virtual reality and new media art.",
-    "status": [
-      "IN DEVELOPMENT",
-      "HYBRID PERFORMANCE",
-      "VENUE + R&D"
-    ],
-    "heading": "How many stages can one room become?",
-    "body": [
-      "My starting point for the 40 m² black box in Kadıköy is a space where performers and audiences can rediscover each other with every production. One night, spectators might face each other. The next day, the seats disappear and visitors walk through a digital exhibition.",
-      "I imagine X:Limbo as a meeting place for independent theatre companies, performance artists and especially young digital artists exhibiting for the first time. Rehearsals, workshops and trials with audiences will shape the programme."
-    ],
-    "tags": [
-      "Experimental Performing Arts",
-      "VR/XR Performances",
-      "Immersive Digital Art",
-      "New Media Installations"
-    ],
-    "role": "Project creator and artistic director",
-    "team": [
-      "Ertan Toy — Digital design and VR/XR consultant. His proposed role includes helping build the digital infrastructure and leading the digital work on individual projects.",
-      "Emel Tozlu Öztay — Communication designer and academic contributing to communication design, Brechtian aesthetics and contemporary performance."
-    ],
-    "scale": [
-      "40 m² flexible black box",
-      "VR/XR performances with synchronised physical interaction",
-      "360° projection, digital museums and exhibitions",
-      "Live performance and motion graphics"
-    ],
-    "journey": [
-      [
-        "01",
-        "ENCOUNTER",
-        "An experimental space for artists, works and audiences to meet."
-      ],
-      [
-        "02",
-        "TRANSFORMATION",
-        "Each performance reshapes the black box according to its dramaturgy."
-      ],
-      [
-        "03",
-        "LIVE",
-        "Performers and spectators share a time and place."
-      ],
-      [
-        "04",
-        "DIGITAL",
-        "VR, XR and new media expand the possibilities of staging."
-      ],
-      [
-        "05",
-        "HYBRID",
-        "Physical and digital forms of expression interrupt one another."
-      ],
-      [
-        "06",
-        "RETHINKING",
-        "The experience invites us to question the spectator’s position and the form of presentation."
-      ]
-    ],
-    "questions": [
-      "Does liveness require physical proximity, or can simultaneity and mutual influence create it?",
-      "How can dramaturgy make the isolation of wearing a VR headset visible?",
-      "Can a flexible black box reinvent the relationship between performers and audiences with each production?"
-    ],
-    "components": [
-      [
-        "SPACE",
-        "Flexible black box theatre"
-      ],
-      [
-        "VR/XR",
-        "Immersive and mixed reality experiences"
-      ],
-      [
-        "LIVE",
-        "Live performance and physical action"
-      ],
-      [
-        "IMMERSIVE DIGITAL ART",
-        "Immersive 360° projection exhibitions and new media installations"
-      ],
-      [
-        "AUDIENCE",
-        "Flexible performer–audience relationships"
-      ],
-      [
-        "FRINGE",
-        "A programme open to independent and experimental work"
-      ]
-    ],
-    "apparatus": [
-      "LIVE BODY",
-      "SPECTATOR",
-      "XR / MEDIA"
-    ],
-    "apparatusCaption": "At X:Limbo, the tension comes from the spectator’s constant movement between physical and mediated forms of presence.",
-    "phases": [
-      [
-        "A",
-        "SPACE PROTOTYPE",
-        "Prototype the room configuration, seating and technical infrastructure."
-      ],
-      [
-        "B",
-        "PERFORMANCE R&D",
-        "Create short performance studies that synchronise VR and live action."
-      ],
-      [
-        "C",
-        "AUDIENCE TEST",
-        "Test audience position, presence and interaction."
-      ],
-      [
-        "D",
-        "PROGRAM",
-        "New productions, workshops, talks and research."
-      ]
-    ],
-    "note": "Onur Öztay is developing X:Limbo in Kadıköy. The project is in the design and research phase.",
-    "facts": [
-      [
-        "BLACK BOX",
-        "FLEXIBLE STAGE"
-      ],
-      [
-        "VR / XR",
-        "DIGITAL LAYER"
-      ],
-      [
-        "FRINGE",
-        "INDEPENDENT PRODUCTION"
-      ],
-      [
-        "R&D",
-        "ARTISTIC RESEARCH"
-      ]
-    ],
-    "artClass": "xlimbo",
-    "artLabel": "LIVE / XR / LIMINAL SPACE"
+    "title": "X:Limbo"
   },
   "hezarfen": {
-  "kicker": "ISTANBUL / 17TH CENTURY",
-  "lead": "Inside Galata Tower, Evliya Çelebi calls you Ahmed. Moments later, you see seventeenth-century Istanbul from the air through the eyes of Hezarfen Ahmed Çelebi.",
-  "status": [
-    "In development",
-    "Virtual reality",
-    "Live performance"
-  ],
-  "heading": "You take off the headset. You’re still in Üsküdar.",
-  "body": [
-    "Hezarfen Digital Experience stages Evliya Çelebi’s account of a flight across the Bosphorus from the perspective of the person making it. The first scene opens in a study inside Galata Tower. Maps and sketches of wings cover the desk. Evliya Çelebi walks in and addresses you as Hezarfen.",
-    "At the top of the tower you can hear the wind and the market below. A zipline concealed in the tower set carries you forward as seventeenth-century Istanbul passes beneath you in VR. Eminönü and Topkapı Palace come into view. As the shore recedes, the sound of hooves gives way to gulls.",
-    "“He flew!” someone calls from the Üsküdar waterfront. Evliya Çelebi catches up with the crowd. The image fades. When you remove the headset, you find yourself on a physical set of the same shore, greeted by actors in period dress."
-  ],
-  "tags": [
-    "Cultural heritage",
-    "VR",
-    "Zipline",
-    "Scenography"
-  ],
-  "role": "Artistic director and project designer",
-  "team": [
-    "Eren Genç — Project and finance director",
-    "Assoc. Prof. Ertan Toy — Digital art, technology and content development",
-    "Selenay Fidan — Set and costume design"
-  ],
-  "scale": [
-    "Galata Tower and Üsküdar waterfront sets",
-    "Approximately one minute on the zipline",
-    "Three activity spaces and a photo area"
-  ],
-  "journey": [
-    [
-      "01",
-      "GALATA",
-      "Performers in period dress greet visitors at the tower entrance."
-    ],
-    [
-      "02",
-      "PREPARATION",
-      "Participants put on a winged costume and receive a flight and safety briefing."
-    ],
-    [
-      "03",
-      "THE TOWER",
-      "Hezarfen’s study appears in the headset. Evliya Çelebi enters."
-    ],
-    [
-      "04",
-      "BOSPHORUS",
-      "The virtual flight begins as the zipline starts moving. The far shore draws closer."
-    ],
-    [
-      "05",
-      "LANDING",
-      "As the headset comes off, live actors take over the welcome from the virtual crowd."
-    ],
-    [
-      "06",
-      "DEPARTURE",
-      "Participants receive a mock newspaper page featuring their photo and a Flight Passport."
-    ]
-  ],
-  "questions": [
-    "Hezarfen’s Study",
-    "The Wing Room",
-    "Children’s Workshop"
-  ],
-  "roomText": [
-    "Beside scrolls and ink bottles, a touchscreen lets visitors explore sketches of wings, flight notes and observations of birds created for the project.",
-    "Visitors try the same route with the wings of an eagle, a pigeon or a falcon. Each choice changes the speed, stability and handling of the flight in the game.",
-    "Children colour a drawing of Hezarfen. Once scanned, their character takes flight on screen, crossing from Galata to Üsküdar in the colours they chose."
-  ],
-  "components": [
-    [
-      "SET",
-      "Galata Tower and the Üsküdar waterfront mark the two ends of the journey."
-    ],
-    [
-      "COSTUME",
-      "The participant’s wings and the actors’ period dress connect the two scenes."
-    ],
-    [
-      "DIGITAL MODEL",
-      "The shoreline, market and harbour are modelled to be seen from above."
-    ],
-    [
-      "SOUND",
-      "The market fades as the wind rises and voices carry across the water."
-    ],
-    [
-      "MOTION",
-      "The virtual takeoff and landing are timed to the physical journey along the zipline."
-    ],
-    [
-      "PERFORMANCE",
-      "Live actors take their cue from Evliya Çelebi’s final words in VR."
-    ]
-  ],
-  "apparatus": [
-    "GALATA",
-    "BOSPHORUS",
-    "ÜSKÜDAR"
-  ],
-  "apparatusCaption": "In Galata, Evliya Çelebi addresses the visitor. In Üsküdar, he promises to write about what he saw. Visitors leave with a newspaper account of their own flight.",
-  "phases": [
-    [
-      "MONTHS 1–2",
-      "Site selection",
-      "Assess the venue, technical feasibility and material requirements."
-    ],
-    [
-      "MONTHS 2–4",
-      "Set construction",
-      "Build the tower, waterfront and activity spaces."
-    ],
-    [
-      "MONTHS 2–5",
-      "VR production",
-      "Model Istanbul and develop the encounters and flight sequence alongside set construction."
-    ],
-    [
-      "MONTHS 5–6",
-      "Tests and rehearsals",
-      "Test the zipline and VR together. Rehearse the landing, welcome and visitor flow with the cast."
-    ]
-  ],
-  "note": "The project can be adapted to different venues. The length of the zipline and participation requirements will depend on a technical and safety assessment of the chosen site.",
-  "facts": [
-    [
-      "17th c.",
-      "SETTING"
-    ],
-    [
-      "≈ 1 min",
-      "FLIGHT SEGMENT"
-    ],
-    [
-      "3",
-      "ACTIVITY SPACES"
-    ],
-    [
-      "6 months",
-      "PROPOSED TIMELINE"
-    ]
-  ],
-  "artLabel": "GALATA / BOSPHORUS / ÜSKÜDAR",
-  "title": "Hezarfen Digital Experience",
-  "artClass": "hezarfen"
-},
-  "karagoz3005": {
-    "title": "Karagöz–Hacivat VR / TÜBİTAK 3005",
-    "kicker": "RESEARCH PROPOSAL / TRADITION ↔ VIRTUALITY",
-    "lead": "A TÜBİTAK 3005 research proposal exploring representation, interaction and audience experience by rethinking traditional shadow theatre in VR.",
+    "kicker": "ISTANBUL / 17TH CENTURY",
+    "lead": "Inside Galata Tower, Evliya Çelebi calls you Ahmed. Moments later, you see seventeenth-century Istanbul from the air through the eyes of Hezarfen Ahmed Çelebi.",
     "status": [
-      "RESEARCH PROPOSAL",
-      "TÜBİTAK 3005 FRAME",
-      "VR + INTANGIBLE HERITAGE"
+      "In development",
+      "Virtual reality",
+      "Live performance"
     ],
-    "heading": "What disappears and what emerges when the screen becomes a headset, the shadow an avatar and the spectator a user?",
+    "heading": "You take off the headset. You’re still in Üsküdar.",
     "body": [
-      "The project compares traditional Karagöz and Hacivat performance with its VR counterpart. Shadows on a screen give way to 3D avatars, a virtual environment and user interaction.",
-      "The research examines these changes through dramatic structure, liveness and cultural transmission. It pairs the screen with the headset, the shadow with the avatar, the puppeteer with the user, and collective viewing with individual experience.",
-      "The proposed budget of around TRY 1 million covers development, VR hardware and software, research, user testing and cultural content production.",
-      "This interdisciplinary study asks how to preserve heritage and under what conditions its transformation becomes meaningful."
+      "Hezarfen Digital Experience stages Evliya Çelebi’s account of a flight across the Bosphorus from the perspective of the person making it. The first scene opens in a study inside Galata Tower. Maps and sketches of wings cover the desk. Evliya Çelebi walks in and addresses you as Hezarfen.",
+      "At the top of the tower you can hear the wind and the market below. A zipline concealed in the tower set carries you forward as seventeenth-century Istanbul passes beneath you in VR. Eminönü and Topkapı Palace come into view. As the shore recedes, the sound of hooves gives way to gulls.",
+      "“He flew!” someone calls from the Üsküdar waterfront. Evliya Çelebi catches up with the crowd. The image fades. When you remove the headset, you find yourself on a physical set of the same shore, greeted by actors in period dress."
     ],
     "tags": [
-      "TÜBİTAK 3005",
-      "Karagöz",
-      "VR Theatre",
-      "Audience Research",
-      "Intangible Heritage",
-      "Interaction"
-    ],
-    "role": "Researcher and project developer · theatre and audience experience",
-    "team": [
-      "Performing arts and dramaturgy research",
-      "AR/VR development",
-      "Traditional Turkish theatre and cultural heritage consultancy",
-      "User research and data analysis"
-    ],
-    "scale": [
-      "Estimated project budget of TRY 1 million",
-      "VR prototype and user testing",
-      "Comparison of traditional screens and virtual environments",
-      "Interdisciplinary research and experience design"
+      "Cultural heritage",
+      "VR",
+      "Zipline",
+      "Scenography"
     ],
     "journey": [
       [
         "01",
-        "TRADITION",
-        "The participant watches a traditional shadow play."
+        "GALATA",
+        "Performers in period dress greet visitors at the tower entrance."
       ],
       [
         "02",
-        "TRANSLATION",
-        "Characters, space and sound take virtual form."
+        "PREPARATION",
+        "Participants put on a winged costume and receive a flight and safety briefing."
       ],
       [
         "03",
-        "HMD",
-        "The spectator becomes a user."
+        "THE TOWER",
+        "Hezarfen’s study appears in the headset. Evliya Çelebi enters."
       ],
       [
         "04",
-        "INTERACTION",
-        "Gaze, movement or choice connects the user to the virtual event."
+        "BOSPHORUS",
+        "The virtual flight begins as the zipline starts moving. The far shore draws closer."
       ],
       [
         "05",
-        "COMPARISON",
-        "Researchers gather data and feedback from both experiences."
+        "LANDING",
+        "As the headset comes off, live actors take over the welcome from the virtual crowd."
       ],
       [
         "06",
-        "ANALYSIS",
-        "The study compares liveness, interaction, cultural transmission and dramatic impact."
+        "DEPARTURE",
+        "An actor leads the visitor to the photo area. A mock newspaper reports the flight with the visitor’s portrait. They collect the page and their Flight Passport on departure."
       ]
     ],
     "questions": [
-      "Which elements of VR evoke the liveness of traditional shadow theatre?",
-      "Does greater user interaction strengthen or fragment the dramatic structure?",
-      "Can a shadow puppet and a digital avatar serve equivalent dramaturgical roles?"
+      "Hezarfen’s Study",
+      "The Wing Room",
+      "Children’s Workshop"
+    ],
+    "roomText": [
+      "Beside scrolls and ink bottles, a touchscreen lets visitors explore sketches of wings, flight notes and observations of birds created for the project.",
+      "In the game, eagle wings give you speed but make steering harder. Pigeon wings offer a slower, steadier flight. Falcon wings let you turn quickly. Choose another pair after landing and compare the same route.",
+      "Children colour a drawing of Hezarfen on paper. Once scanned, their character takes off from Galata Tower on screen. They can follow the wings they painted across the Bosphorus without taking the physical flight."
     ],
     "components": [
       [
-        "TRADITION",
-        "Karagöz and Hacivat performance structure"
+        "SET",
+        "Galata Tower and the Üsküdar waterfront mark the two ends of the journey."
       ],
       [
-        "VR",
-        "Virtual performance space"
+        "COSTUME",
+        "The participant’s wings and the actors’ period dress connect the two scenes."
       ],
       [
-        "USER",
-        "Active spectator and user"
+        "DIGITAL MODEL",
+        "The shoreline, market and harbour are modelled to be seen from above."
       ],
       [
-        "METHOD",
-        "Comparative audience experience"
+        "SOUND",
+        "The market fades as the wind rises and voices carry across the water."
       ],
       [
-        "DATA",
-        "Qualitative and quantitative findings"
+        "MOTION",
+        "The virtual takeoff and landing are timed to the physical journey along the zipline."
       ],
       [
-        "HERITAGE",
-        "Transmission and transformation"
+        "PERFORMANCE",
+        "Live actors take their cue from Evliya Çelebi’s final words in VR."
       ]
     ],
     "apparatus": [
-      "SHADOW SCREEN",
-      "SPECTATOR / USER",
-      "VR WORLD"
+      "GALATA",
+      "BOSPHORUS",
+      "ÜSKÜDAR"
     ],
-    "apparatusCaption": "The study compares two performance formats using a traditional shadow screen and a VR headset.",
+    "apparatusCaption": "In Galata, Evliya Çelebi addresses the visitor. In Üsküdar, he promises to write about what he saw. Visitors leave with a newspaper account of their own flight.",
     "phases": [
       [
-        "A",
-        "HERITAGE MAPPING",
-        "Analyse the dramaturgy of traditional performance."
+        "MONTHS 1–2",
+        "Site selection",
+        "Assess the venue, technical feasibility and material requirements."
       ],
       [
-        "B",
-        "VR PROTOTYPE",
-        "Develop a prototype for characters, space and interaction."
+        "MONTHS 2–4",
+        "Set construction",
+        "Build the tower, waterfront and activity spaces."
       ],
       [
-        "C",
-        "USER STUDY",
-        "Compare the experiences of spectators and users."
+        "MONTHS 2–5",
+        "VR production",
+        "Model Istanbul and develop the encounters and flight sequence alongside set construction."
       ],
       [
-        "D",
-        "OUTPUT",
-        "Produce academic, artistic and heritage education materials."
+        "MONTHS 5–6",
+        "Tests and rehearsals",
+        "Test the zipline and VR together. Rehearse the landing, welcome and visitor flow with the cast."
       ]
     ],
-    "note": "A research proposal developed for the TÜBİTAK 3005 programme. The project is presented here at the proposal stage.",
+    "note": "The project can be adapted to different venues. The length of the zipline and participation requirements will depend on a technical and safety assessment of the chosen site.",
     "facts": [
       [
-        "≈ TRY 1M",
-        "ESTIMATED BUDGET"
+        "17th c.",
+        "SETTING"
       ],
       [
-        "PERDE ↔ HMD",
-        "INTERFACE"
+        "≈ 1 min",
+        "FLIGHT SEGMENT"
       ],
       [
-        "SHADOW ↔ AVATAR",
-        "REPRESENTATION"
+        "3",
+        "ACTIVITY SPACES"
       ],
       [
-        "SPECTATOR ↔ USER",
-        "KONUM"
+        "6 months",
+        "PROPOSED TIMELINE"
       ]
     ],
-    "artClass": "karagoz3005",
-    "artLabel": "SHADOW / VR / RESEARCH"
+    "artLabel": "GALATA / BOSPHORUS / ÜSKÜDAR",
+    "title": "Hezarfen Digital Experience",
+    "artClass": "hezarfen"
+  },
+  "karagoz3005": {
+    "title": "Karagöz–Hacivat VR / TÜBİTAK 3005"
   },
   "tiyatrolab": {
-    "title": "Tiyatro Lab",
-    "kicker": "DIRECTING / SUPERVISION / REHEARSAL AS RESEARCH",
-    "lead": "Directing and supervision as research into contemporary plays, actors’ behaviour, space and rehearsal.",
-    "status": [
-      "ONGOING PRACTICE",
-      "DIRECTING",
-      "SUPERVISION"
-    ],
-    "heading": "What can rehearsal teach us beyond what is on the page?",
-    "body": [
-      "Tiyatro Lab evolved as a way to test the particular tensions of each play in rehearsal, allowing different authors to invite different approaches to directing.",
-      "Productions include Sarı Ay / Yellow Moon, Vur / Yağmala / Yeniden, Makas Oyunları, Böcek, Bir Picasso Lütfen and Antigone.",
-      "In some productions I direct the staging. In others I supervise as an outside observer, focusing on method and the actor’s relationship to the stage.",
-      "My role on Böcek was supervisor."
-    ],
-    "tags": [
-      "Directing",
-      "Supervision",
-      "Contemporary Theatre",
-      "Postdramatic",
-      "Rehearsal",
-      "Pedagogy"
-    ],
-    "role": "Director · supervisor · educator · process design",
-    "team": [
-      "University theatre groups",
-      "Tiyatro Lab actors and creative teams",
-      "Teams assembled around different contemporary plays"
-    ],
-    "scale": [
-      "Selected directing and supervision work, 2015–2024",
-      "University groups and independent productions",
-      "Connecting teaching with professional rehearsal"
-    ],
-    "journey": [
-      [
-        "01",
-        "TEXT",
-        "Identify tensions and points of resistance in the script."
-      ],
-      [
-        "02",
-        "BODY",
-        "Actors test the text through their behaviour."
-      ],
-      [
-        "03",
-        "SPACE",
-        "The space becomes a counterforce in the drama."
-      ],
-      [
-        "04",
-        "DISRUPTION",
-        "Rhythm, repetition, media or audience position disrupt the structure."
-      ],
-      [
-        "05",
-        "SUPERVISION",
-        "An outside observer raises questions about method."
-      ],
-      [
-        "06",
-        "PERFORMANCE",
-        "The performance gives the research a temporary form."
-      ]
-    ],
-    "questions": [
-      "Can rehearsal transform a script through research?",
-      "How does the difference between supervision and directing affect the creative process?",
-      "How can actors and stage space express structural breaks in a contemporary play?"
-    ],
-    "components": [
-      [
-        "TEXT",
-        "Contemporary script"
-      ],
-      [
-        "REHEARSAL",
-        "Space for research and experimentation"
-      ],
-      [
-        "ACTOR",
-        "Actor behaviour"
-      ],
-      [
-        "SPACE",
-        "Stage relationships"
-      ],
-      [
-        "DIRECTING",
-        "Directing"
-      ],
-      [
-        "SUPERVISION",
-        "Outside observation and process design"
-      ]
-    ],
-    "apparatus": [
-      "TEXT",
-      "REHEARSAL BODY",
-      "STAGE EVENT"
-    ],
-    "apparatusCaption": "At Tiyatro Lab, rehearsals begin with a script and explore how text, body, rhythm and space change one another.",
-    "phases": [
-      [
-        "A",
-        "READ",
-        "Analyse the script and its context."
-      ],
-      [
-        "B",
-        "TRY",
-        "Experiment with actors, space and rhythm."
-      ],
-      [
-        "C",
-        "BREAK",
-        "Deliberately disrupt a working structure and rebuild it."
-      ],
-      [
-        "D",
-        "SHARE",
-        "Perform, gather feedback and formulate new rehearsal questions."
-      ]
-    ],
-    "note": "Tiyatro Lab brings together the research that informs Onur Öztay’s directing, supervision and teaching across institutions and productions.",
-    "facts": [
-      [
-        "2015—2024",
-        "SELECTED WORK"
-      ],
-      [
-        "TEXT × BODY",
-        "METHOD"
-      ],
-      [
-        "BÖCEK",
-        "SUPERVISOR"
-      ],
-      [
-        "LAB",
-        "PRODUCTION MODEL"
-      ]
-    ],
-    "artClass": "lab",
-    "artLabel": "TEXT / BODY / REHEARSAL"
+    "title": "Tiyatro Lab"
   }
 };
 
 
 (function(){
-  const q=new URLSearchParams(location.search), id=Object.hasOwn(window.PROJECTS,q.get("id"))?q.get("id"):"hezarfen", p=window.PROJECTS[id]||window.PROJECTS.xlimbo;
+  const q=new URLSearchParams(location.search), id="hezarfen", p=window.PROJECTS[id]||window.PROJECTS.xlimbo;
   const $=s=>document.querySelector(s);
   $("#pd-kicker").textContent=p.kicker; $("#pd-title").innerHTML=p.title.replace(/:([^ ]+)/,":<em>$1</em>");
   $("#pd-lead").textContent=p.lead; $("#pd-heading").textContent=p.heading;
@@ -1036,9 +613,9 @@ window.PROJECTS = {
   $("#pd-tags").innerHTML=p.tags.map(x=>`<span>${x}</span>`).join("");
   $("#pd-note").textContent=p.note;
   $("#pd-status").innerHTML=(p.status||[]).map(x=>`<span>${x}</span>`).join("");
-  $("#pd-role").textContent=p.role||"";
-  $("#pd-team").innerHTML=`<span>TEAM</span>`+(p.team||[]).map(x=>`<p>${x}</p>`).join("");
-  $("#pd-scale").innerHTML=`<span>INSTALLATION</span>`+(p.scale||[]).map(x=>`<p>${x}</p>`).join("");
+
+
+
   $("#pd-journey").innerHTML=(p.journey||[]).map(x=>`<article><span>${x[0]}</span><b>${x[1]}</b><p>${x[2]}</p></article>`).join("");
   $("#pd-phases").innerHTML=(p.phases||[]).map(x=>`<article><span>${x[0]}</span><h3>${x[1]}</h3><p>${x[2]}</p></article>`).join("");
   $("#pd-art").classList.add(p.artClass); $("#pd-art-label").textContent=p.artLabel;
@@ -1075,7 +652,7 @@ if(matchMedia('(pointer:fine)').matches){
 
 // project-specific apparatus language
 if(window.PROJECTS){
-  const id=new URLSearchParams(location.search).get('id') || 'hezarfen';
+  const id='hezarfen';
   const maps={
     xlimbo:['LIVE BODY','AUDIENCE','VR BODY','Live and virtual performance create two simultaneous forms of presence.'],
     hezarfen:[...window.PROJECTS.hezarfen.apparatus,window.PROJECTS.hezarfen.apparatusCaption],
@@ -1095,4 +672,113 @@ if(window.PROJECTS){
 }
 
 </script>
-</body></html>
+<script>(()=>{
+const root=document.getElementById('alan-modeli'),can=root.querySelector('canvas'),c=can.getContext('2d'),en=root.lang==='en',tr=(a,b)=>en?b:a
+const stops=[
+ [7,17,'0–15',tr('Karşılama','Welcome'),tr('Dönem kostümlü oyuncular gelenleri kuleye yönlendirir. Kanatlı kostüm burada giyilir. Uçuşa katılmayan ziyaretçiler yan yoldan deneyim odalarına geçebilir.','Actors in period dress lead visitors to the tower. Participants put on their wings here. A separate path leads directly to the activity rooms.')],
+ [20,15,'15–25',tr('Galata Kulesi','Galata Tower'),tr('Gözlüğü taktığınızda masa üzerindeki haritalar ve kanat eskizleri görüş alanınıza girer. Evliya Çelebi sizi odada bulur. Bu karşılaşmanın ardından bakışınız kulenin tepesinden şehre açılır.','Maps and sketches fill your field of view as you put on the headset. Evliya Çelebi finds you in the study. The scene then opens onto the city from the top of the tower.')],
+ [45,15,'20–70',tr('Uçuş','Flight'),tr('Bu taslakta 50 metrelik fiziksel harekete Boğaz’ın iki yakası arasındaki sanal yolculuk eşlik eder. Kuleden uzaklaştıkça çarşı sesleri geride kalır. Yaklaşık bir dakikalık uçuşun sonuna doğru kıyıdaki insan sesleri belirginleşir.','In this study, 50 metres of physical travel stand in for the crossing of the Bosphorus. The market fades behind you. Near the end of the minute-long flight you can hear voices on the far shore.')],
+ [72,15,'65–80',tr('Üsküdar Meydanı','Üsküdar Square'),tr('Kalabalıkta Evliya Çelebi yeniden görünür. Gördüklerini yazacağını söyler. Görüntü kararırken sesler devam eder. Gözlük çıktığında bu kez dekorun içindeki oyuncular sizi karşılar.','Evliya Çelebi reappears in the crowd and promises to write down what he saw. The picture fades while the voices continue. You remove the headset to find the cast waiting on the waterfront set.')],
+ [86,6,'70–100',tr('Deneyim odaları','Activity rooms'),tr('Üç odada uçuşun farklı bir yönü ele alınır. Çalışma odasında kuş gözlemleri incelenir. Kanat Odası’nda farklı kanatlarla uçuş denenir. Çocukların boyadığı resimler atölyede hareket kazanır.','Explore bird studies, test different wings in a digital flight game or watch a hand-coloured drawing take flight. The three rooms can also be visited independently of the zipline.')],
+ [90,22,'80–100',tr('Fotoğraf ve çıkış','Photo and exit'),tr('Oyunculardan biri sizi fotoğraf alanına davet eder. Biraz önce tanık olduğunuz olay, fotoğrafınızla birlikte bir gazete sayfasına dönüşür. Bu sayfa ve Uçuş Pasaportu çıkışta size verilir.','An actor invites you to the photo area. Your portrait becomes the front-page picture of a story about the flight you just made. Take the page and your Flight Passport with you as you leave.')]
+]
+const views=[...root.querySelectorAll('.hm-view button')],buttons=[...root.querySelectorAll('.hm-tabs button')],play=root.querySelector('.hm-play')
+let flat=false,sel=2,t=.41,frame=0,last=0,visible=false,run=!matchMedia('(prefers-reduced-motion: reduce)').matches&&!document.documentElement.classList.contains('still')
+const ink='#233738',ivory='#fffbeb',orange='#cc4b23',teal='#00796f'
+function P(x,y,z=0){return flat?[70+10.6*x,106+10.6*y]:[164+9.75*x-4.15*y,169+1.42*x+4.85*y-9*z]}
+function path(points,fill,stroke,width=1){
+ c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y))
+ if(fill){c.closePath();c.fillStyle=fill;c.fill()}
+ if(stroke){c.lineWidth=width;c.strokeStyle=stroke;c.stroke()}
+}
+const poly=(a,...args)=>path(a.map(v=>P(...v)),...args)
+function plane(x,y,w,h,color,z=0){poly([[x,y,z],[x+w,y,z],[x+w,y+h,z],[x,y+h,z]],color)}
+function dot(x,y,r,col){c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=col;c.fill()}
+function txt(s,x,y,size=15,col=ink){c.fillStyle=col;c.font='600 '+size+'px monospace';c.textAlign='center';c.fillText(s,x,y)}
+function hut(x,y,w,d,h,roof){
+ if(!flat){
+ poly([[x,y+d],[x+w,y+d],[x+w,y+d,h],[x,y+d,h]],'#d6ae79')
+ poly([[x+w,y],[x+w,y+d],[x+w,y+d,h],[x+w,y,h]],'#835947')
+ for(let a=.65;a<w-1;a+=1.9)poly([[x+a,y+d,.3],[x+a+1.1,y+d,.3],[x+a+1.1,y+d,h-.45],[x+a,y+d,h-.45]],'#33423f')
+ }
+ const a=[x-.4,y-.4,h],b=[x+w+.4,y-.4,h],f=[x+w+.4,y+d+.4,h],g=[x-.4,y+d+.4,h],l=[x+1,y+d/2,h+1.6],r=[x+w-1,y+d/2,h+1.6]
+ poly([a,b,r,l],roof);poly([a,l,g],'#b56742');poly([b,f,r],'#854035');poly([g,f,r,l],roof,ink,.6)
+ poly([l,r],null,ivory,1)
+}
+function tower(){
+ const ring=(r,h)=>Array.from({length:32},(_,i)=>P(20+r*Math.cos(i*Math.PI/16),15+r*Math.sin(i*Math.PI/16),h))
+ function drum(r,a,b,shade){
+ const A=ring(r,a),B=ring(r,b)
+ for(let i=0;i<16;i++){let j=(i+30)%32,k=(j+1)%32;path([A[j],A[k],B[k],B[j]],'hsl(35 40% '+(shade+i*1.7)+'%)')}
+ path(B,'#c8a774',ink,.7)
+ }
+ if(!flat){
+ drum(3.7,0,10,51)
+ for(let z of [1,3.8,6.6])for(let j=0;j<5;j++){let a=.25+j*.56;let [x,y]=P(20+3.74*Math.cos(a),15+3.74*Math.sin(a),z);c.fillStyle=ink;c.fillRect(x-2,y-10,4,10);dot(x,y-10,2,ink)}
+ drum(4.3,10,10.55,28);drum(3.8,10.55,12.6,56)
+ for(let a=.1;a<2.8;a+=.38){let [x,y]=P(20+3.86*Math.cos(a),15+3.86*Math.sin(a),11);c.fillStyle=ink;c.fillRect(x-2.5,y-10,5,10)}
+ }
+ const R=ring(4.35,12.6),tip=P(20,15,19)
+ for(let i=0;i<32;i++){const j=(i+14)%32;path([R[j],R[(j+1)%32],tip],'hsl(187 14% '+(28+14*Math.sin(j*.196))+'%)')}
+ dot(...tip,2.4,'#f0a83f')
+}
+function draw(){
+ c.setTransform(2,0,0,2,0,0);c.fillStyle='#f1eee5';c.fillRect(0,0,1200,530)
+ plane(0,0,100,30,'#d3d8c8')
+ for(let x=0;x<=100;x+=5)poly([[x,0],[x,30]],null,'#ffffff70')
+ for(let y=0;y<=30;y+=5)poly([[0,y],[100,y]],null,'#ffffff70')
+ plane(0,11,100,9,'#e7dac1');plane(20,11,50,9,'#99c9c7')
+ for(let i=0;i<10;i++)poly(Array.from({length:81},(_,k)=>[20+k*.625,11.6+i*.82+.18*Math.sin(k*.55+i+t*12)]),null,'#eefdf9a0',1)
+ plane(0,23,100,3,'#f8efd9');plane(67,9,32,15,'#ebd8b7');plane(2,9,12,15,'#ebd8b7')
+ c.setLineDash([5,6]);poly([[0,15],[5,15],[5,24.5],[78,24.5],[78,12],[98,12],[98,24],[100,24]],null,teal,2);c.setLineDash([])
+ for(let x of [3,7,12,28,32,38,44,51,56,61,66,98])for(let y of [2,28]){
+ let [a,b]=P(x,y);dot(a+6,b+3,11,'#23373822');if(!flat)path([[a,b],[a,b-16]],null,ink,2)
+ dot(a,b-(flat?0:20),10,'#477364');dot(a-3,b-(flat?3:24),7,'#729476')}
+ for(let x of [71,80.6,90.2])hut(x,1.5,8,6,3.5,'#c56345')
+ hut(2,5,9,4,3,'#537982');hut(81,17,7,5,3,'#50787e');hut(91,17,6,5,3,'#50787e')
+ hut(66,8,5,3,4,'#b45339');hut(72,8,5,3,3,'#d78859')
+ for(const [x,y] of [[3,12],[6,16],[8,12],[11,15],[13,13],[70,18],[73,16],[76,14],[75,20],[89,24],[94,24],[83,10],[91,10],[47,25]]){
+ const [a,b]=P(x,y);if(!flat)path([[a,b],[a,b-10]],null,ink,4);dot(a,b-(flat?0:13),3,'#533e31')}
+ tower()
+ const point=u=>P(20+50*u,15,10.2-9*u)
+ path([point(0),point(1)],null,ink,2)
+ const [a,b]=point(t);dot(a,b,9,ivory);dot(a,b,6,orange)
+ if(!flat){path([[a,b],[a,b+13]],null,ink,1.6);path([[a-10,b+10],[a+11,b+15]],null,ink,5);dot(a+13,b+15,3.5,orange);path([[a-6,b+12],[a+2,b+3],[a+6,b+13],[a-3,b+22]],'#f7e2aa',ink)}
+ for(let x=0;x<=100;x+=10){
+ const [u,v]=P(x,30);path([[u,v],[u,v+10]],null,ink);txt(x+' m',u,v+29,14)}
+ path([P(0,30),P(100,30)],null,ink,1.5)
+ const A=P(20,0),B=P(70,0)
+ path([A,B].map(([x,y])=>[x,y-25]),null,orange,1.4)
+ for(let [x,y] of [A,B])path([[x,y-32],[x,y-17]],null,orange,1.5)
+ txt(tr('UÇUŞ  /  50 m','FLIGHT  /  50 m'),(A[0]+B[0])/2,(A[1]+B[1])/2-50,17,orange)
+ stops.forEach(([x,y],i)=>{
+ let [u,v]=P(x,y),offset=flat?[0,-76,-41,-53,-84,47][i]:[-78,-119,-88,-70,-88,15][i]
+ if(i===1&&!flat)u-=57
+ const dest=v+offset
+ path([[u,v],[u,dest]],null,ink,1)
+ dot(u,dest,21,ivory);dot(u,dest,18,sel===i?orange:ink);txt('0'+(i+1),u,dest+6,17,ivory)
+ buttons[i].pos=[u,dest]
+ })
+}
+function tick(now){frame=0;if(!run||!visible||document.hidden)return
+ t=(t+Math.min(66,now-last)/15000)%1;last=now;draw();schedule()}
+function schedule(){if(!frame&&visible&&run&&!document.hidden)frame=requestAnimationFrame(tick)}
+function update(){
+ views.forEach((b,i)=>b.setAttribute('aria-pressed',flat===!!i))
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',sel===i))
+ const stop=stops[sel]
+ root.querySelector('.hm-name').textContent=stop[3]
+ root.querySelector('.hm-m').textContent=stop[2]+' m'
+ root.querySelector('.hm-copy').textContent=stop[4]
+ play.textContent=run?tr('Durdur','Pause'):tr('Oynat','Play')
+ draw();schedule()
+}
+buttons.forEach((b,i)=>b.onclick=()=>{sel=i;update()})
+views.forEach((b,i)=>b.onclick=()=>{flat=!!i;update()})
+play.onclick=()=>{run=!run;update()}
+can.onclick=e=>{const r=can.getBoundingClientRect();buttons.find(b=>Math.hypot(b.pos[0]-(e.clientX-r.left)*1200/r.width,b.pos[1]-(e.clientY-r.top)*530/r.height)<34)?.click()}
+new IntersectionObserver(([e])=>{visible=e.isIntersecting;schedule()}).observe(can)
+document.addEventListener('visibilitychange',schedule);update()
+})()
+
+if(location.hash==='#alan-modeli')window.addEventListener('load',()=>document.getElementById('alan-modeli').scrollIntoView({behavior:'instant'}))</script></body></html>
