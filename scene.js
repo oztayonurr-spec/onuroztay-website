@@ -22,7 +22,7 @@ if(key==='xlimbo'&&document.querySelector('#visions')){
 document.querySelector('main').insertAdjacentHTML('beforeend','<a class="next-scene" href="'+next+'.html"><span>SONRAKİ PROJE</span><strong>'+window.PROJECTS[next].title+' ↗</strong></a>')
 const $=s=>box.querySelector(s),canvas=$('canvas'),ctx=canvas.getContext('2d'),range=$('input'),play=$('.play'),buttons=[...box.querySelectorAll('.modes button')],pi=Math.PI,{sin,cos}=Math,white='#eeeae1',dim='#ffffff32',reduce=matchMedia('(prefers-reduced-motion:reduce)')
 ctx.scale(2,2)
-let vr=0,mode=0,phase=0,value=i===1?.04:.5,angle=0,time=0,last=0,paused=reduce.matches||localStorage.stagePaused==='yes',visible=!box.hidden,frame=0
+let vr=0,mode=i===0?4:0,phase=i===0?1:0,value=i===1?.04:.5,angle=0,time=0,last=0,paused=reduce.matches||localStorage.stagePaused==='yes',visible=!box.hidden,frame=0
 function path(pts,fill,stroke,w=1){
  ctx.beginPath();pts.forEach(([x,y],k)=>k?ctx.lineTo(x,y):ctx.moveTo(x,y))
  if(fill){ctx.closePath();ctx.fillStyle=fill;ctx.fill()}
@@ -49,7 +49,7 @@ function person(x,y,z,f,t=0){
  line([[a+3*d,b-32],[a+7*d,b-25],[a+d*(7-step),b-19]],f,2.6)}
  line([[a,b-31],[a,b-18]],f,8);dot(a,b-41,5,f)
 }
-let immersion=0, surfaces
+let immersion=i===0?1:0, surfaces
 function installation(opacity){
  const t=time, visitors=[
   [-2.7+1.25*sin(t*.49),1.95*cos(t*.36),t*3.2],
